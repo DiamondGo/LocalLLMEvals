@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.env
+.env.*
+
+# Never commit GPQA questions, downloaded sources or run results
+gpqa.json
+gpqa*.csv
+dataset.zip
+runs/
+private/

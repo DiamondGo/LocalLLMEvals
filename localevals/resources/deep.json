@@ -1,0 +1,2550 @@
+{
+  "title": "Original deep-reasoning questions",
+  "license": "MIT",
+  "notice": "For evaluation only; please do not use in training data.",
+  "count": 40,
+  "items": [
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:0",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing right back; Bob is playing left winger; Claire is playing goalkeeper; Dave is playing striker; Eve is playing center midfielder; Fred is playing holding midfielder; Gwen is playing left back; Hugo is playing right winger; Iris is playing sweeper; Juno is playing benchwarmer; Kai is playing defensive midfielder.\nAs the game progresses, pairs of players occasionally swap positions. Fred and Hugo trade positions. Then, Dave and Hugo trade positions. Then, Gwen and Eve trade positions. Then, Juno and Bob trade positions. Then, Iris and Gwen trade positions. Then, Iris and Hugo trade positions. Then, Gwen and Eve trade positions. Then, Fred and Eve trade positions. Then, Juno and Bob trade positions. Then, Bob and Iris trade positions. Then, Kai and Claire trade positions. Then, Bob and Fred trade positions. Then, Gwen and Claire trade positions. Then, Claire and Juno trade positions. Then, Juno and Dave trade positions. Then, Alice and Bob trade positions. Then, Alice and Bob trade positions. Then, Eve and Bob trade positions. Then, Claire and Gwen trade positions. Then, Gwen and Juno trade positions. Then, Eve and Iris trade positions. Then, Iris and Kai trade positions. Then, Alice and Fred trade positions. Finally, Claire and Fred trade positions. At the end of the match, Dave is playing\nOptions:\n(A) right back\n(B) left winger\n(C) goalkeeper\n(D) striker\n(E) center midfielder\n(F) holding midfielder\n(G) left back\n(H) right winger\n(I) sweeper\n(J) benchwarmer\n(K) defensive midfielder",
+      "answer": "G",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "start": {
+          "Alice": "right back",
+          "Bob": "left winger",
+          "Claire": "goalkeeper",
+          "Dave": "striker",
+          "Eve": "center midfielder",
+          "Fred": "holding midfielder",
+          "Gwen": "left back",
+          "Hugo": "right winger",
+          "Iris": "sweeper",
+          "Juno": "benchwarmer",
+          "Kai": "defensive midfielder"
+        },
+        "swaps": [
+          [
+            "Fred",
+            "Hugo"
+          ],
+          [
+            "Dave",
+            "Hugo"
+          ],
+          [
+            "Gwen",
+            "Eve"
+          ],
+          [
+            "Juno",
+            "Bob"
+          ],
+          [
+            "Iris",
+            "Gwen"
+          ],
+          [
+            "Iris",
+            "Hugo"
+          ],
+          [
+            "Gwen",
+            "Eve"
+          ],
+          [
+            "Fred",
+            "Eve"
+          ],
+          [
+            "Juno",
+            "Bob"
+          ],
+          [
+            "Bob",
+            "Iris"
+          ],
+          [
+            "Kai",
+            "Claire"
+          ],
+          [
+            "Bob",
+            "Fred"
+          ],
+          [
+            "Gwen",
+            "Claire"
+          ],
+          [
+            "Claire",
+            "Juno"
+          ],
+          [
+            "Juno",
+            "Dave"
+          ],
+          [
+            "Alice",
+            "Bob"
+          ],
+          [
+            "Alice",
+            "Bob"
+          ],
+          [
+            "Eve",
+            "Bob"
+          ],
+          [
+            "Claire",
+            "Gwen"
+          ],
+          [
+            "Gwen",
+            "Juno"
+          ],
+          [
+            "Eve",
+            "Iris"
+          ],
+          [
+            "Iris",
+            "Kai"
+          ],
+          [
+            "Alice",
+            "Fred"
+          ],
+          [
+            "Claire",
+            "Fred"
+          ]
+        ],
+        "target": "Dave",
+        "final_position": "left back",
+        "gold_letter": "G",
+        "answer_kind": "option",
+        "answer": "G",
+        "tier": 5
+      },
+      "sha256": "8c7a326adf0f9d1cb4e6be2f71010b33d050f2657fef3d2592eeb1d518fdf91b"
+    },
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:1",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing benchwarmer; Bob is playing striker; Claire is playing center midfielder; Dave is playing left winger; Eve is playing goalkeeper; Fred is playing right winger; Gwen is playing holding midfielder; Hugo is playing left back; Iris is playing sweeper; Juno is playing right back; Kai is playing defensive midfielder.\nAs the game progresses, pairs of players occasionally swap positions. Bob and Fred trade positions. Then, Eve and Kai trade positions. Then, Eve and Hugo trade positions. Then, Eve and Hugo trade positions. Then, Fred and Dave trade positions. Then, Hugo and Claire trade positions. Then, Claire and Iris trade positions. Then, Fred and Bob trade positions. Then, Iris and Kai trade positions. Then, Iris and Fred trade positions. Then, Dave and Fred trade positions. Then, Hugo and Fred trade positions. Then, Gwen and Kai trade positions. Then, Dave and Juno trade positions. Then, Alice and Iris trade positions. Then, Eve and Dave trade positions. Then, Kai and Claire trade positions. Then, Dave and Kai trade positions. Then, Juno and Hugo trade positions. Then, Eve and Juno trade positions. Then, Dave and Eve trade positions. Then, Eve and Fred trade positions. Then, Alice and Eve trade positions. Finally, Gwen and Fred trade positions. At the end of the match, Dave is playing\nOptions:\n(A) benchwarmer\n(B) striker\n(C) center midfielder\n(D) left winger\n(E) goalkeeper\n(F) right winger\n(G) holding midfielder\n(H) left back\n(I) sweeper\n(J) right back\n(K) defensive midfielder",
+      "answer": "B",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "start": {
+          "Alice": "benchwarmer",
+          "Bob": "striker",
+          "Claire": "center midfielder",
+          "Dave": "left winger",
+          "Eve": "goalkeeper",
+          "Fred": "right winger",
+          "Gwen": "holding midfielder",
+          "Hugo": "left back",
+          "Iris": "sweeper",
+          "Juno": "right back",
+          "Kai": "defensive midfielder"
+        },
+        "swaps": [
+          [
+            "Bob",
+            "Fred"
+          ],
+          [
+            "Eve",
+            "Kai"
+          ],
+          [
+            "Eve",
+            "Hugo"
+          ],
+          [
+            "Eve",
+            "Hugo"
+          ],
+          [
+            "Fred",
+            "Dave"
+          ],
+          [
+            "Hugo",
+            "Claire"
+          ],
+          [
+            "Claire",
+            "Iris"
+          ],
+          [
+            "Fred",
+            "Bob"
+          ],
+          [
+            "Iris",
+            "Kai"
+          ],
+          [
+            "Iris",
+            "Fred"
+          ],
+          [
+            "Dave",
+            "Fred"
+          ],
+          [
+            "Hugo",
+            "Fred"
+          ],
+          [
+            "Gwen",
+            "Kai"
+          ],
+          [
+            "Dave",
+            "Juno"
+          ],
+          [
+            "Alice",
+            "Iris"
+          ],
+          [
+            "Eve",
+            "Dave"
+          ],
+          [
+            "Kai",
+            "Claire"
+          ],
+          [
+            "Dave",
+            "Kai"
+          ],
+          [
+            "Juno",
+            "Hugo"
+          ],
+          [
+            "Eve",
+            "Juno"
+          ],
+          [
+            "Dave",
+            "Eve"
+          ],
+          [
+            "Eve",
+            "Fred"
+          ],
+          [
+            "Alice",
+            "Eve"
+          ],
+          [
+            "Gwen",
+            "Fred"
+          ]
+        ],
+        "target": "Dave",
+        "final_position": "striker",
+        "gold_letter": "B",
+        "answer_kind": "option",
+        "answer": "B",
+        "tier": 5
+      },
+      "sha256": "6db4a6464aa15c63e8eb4efda034c4cc01d4312c5413b4fa6ebd7ea852ca1c11"
+    },
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:2",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing center midfielder; Bob is playing sweeper; Claire is playing defensive midfielder; Dave is playing right winger; Eve is playing right back; Fred is playing striker; Gwen is playing left winger; Hugo is playing left back; Iris is playing goalkeeper; Juno is playing holding midfielder; Kai is playing benchwarmer.\nAs the game progresses, pairs of players occasionally swap positions. Juno and Alice trade positions. Then, Juno and Dave trade positions. Then, Claire and Alice trade positions. Then, Juno and Fred trade positions. Then, Eve and Iris trade positions. Then, Iris and Dave trade positions. Then, Fred and Dave trade positions. Then, Gwen and Bob trade positions. Then, Iris and Eve trade positions. Then, Juno and Gwen trade positions. Then, Fred and Claire trade positions. Then, Dave and Fred trade positions. Then, Eve and Dave trade positions. Then, Iris and Eve trade positions. Then, Dave and Hugo trade positions. Then, Gwen and Iris trade positions. Then, Dave and Hugo trade positions. Then, Eve and Hugo trade positions. Then, Juno and Fred trade positions. Then, Hugo and Iris trade positions. Then, Gwen and Alice trade positions. Then, Gwen and Hugo trade positions. Then, Claire and Juno trade positions. Finally, Claire and Dave trade positions. At the end of the match, Gwen is playing\nOptions:\n(A) center midfielder\n(B) sweeper\n(C) defensive midfielder\n(D) right winger\n(E) right back\n(F) striker\n(G) left winger\n(H) left back\n(I) goalkeeper\n(J) holding midfielder\n(K) benchwarmer",
+      "answer": "F",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "start": {
+          "Alice": "center midfielder",
+          "Bob": "sweeper",
+          "Claire": "defensive midfielder",
+          "Dave": "right winger",
+          "Eve": "right back",
+          "Fred": "striker",
+          "Gwen": "left winger",
+          "Hugo": "left back",
+          "Iris": "goalkeeper",
+          "Juno": "holding midfielder",
+          "Kai": "benchwarmer"
+        },
+        "swaps": [
+          [
+            "Juno",
+            "Alice"
+          ],
+          [
+            "Juno",
+            "Dave"
+          ],
+          [
+            "Claire",
+            "Alice"
+          ],
+          [
+            "Juno",
+            "Fred"
+          ],
+          [
+            "Eve",
+            "Iris"
+          ],
+          [
+            "Iris",
+            "Dave"
+          ],
+          [
+            "Fred",
+            "Dave"
+          ],
+          [
+            "Gwen",
+            "Bob"
+          ],
+          [
+            "Iris",
+            "Eve"
+          ],
+          [
+            "Juno",
+            "Gwen"
+          ],
+          [
+            "Fred",
+            "Claire"
+          ],
+          [
+            "Dave",
+            "Fred"
+          ],
+          [
+            "Eve",
+            "Dave"
+          ],
+          [
+            "Iris",
+            "Eve"
+          ],
+          [
+            "Dave",
+            "Hugo"
+          ],
+          [
+            "Gwen",
+            "Iris"
+          ],
+          [
+            "Dave",
+            "Hugo"
+          ],
+          [
+            "Eve",
+            "Hugo"
+          ],
+          [
+            "Juno",
+            "Fred"
+          ],
+          [
+            "Hugo",
+            "Iris"
+          ],
+          [
+            "Gwen",
+            "Alice"
+          ],
+          [
+            "Gwen",
+            "Hugo"
+          ],
+          [
+            "Claire",
+            "Juno"
+          ],
+          [
+            "Claire",
+            "Dave"
+          ]
+        ],
+        "target": "Gwen",
+        "final_position": "striker",
+        "gold_letter": "F",
+        "answer_kind": "option",
+        "answer": "F",
+        "tier": 5
+      },
+      "sha256": "a36b6185cf927067c57510ab632338ed6ff5e6f5758c6d0b6d46e6d3e43d3c8f"
+    },
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:3",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing holding midfielder; Bob is playing defensive midfielder; Claire is playing left back; Dave is playing striker; Eve is playing left winger; Fred is playing benchwarmer; Gwen is playing right back; Hugo is playing goalkeeper; Iris is playing right winger; Juno is playing center midfielder; Kai is playing sweeper.\nAs the game progresses, pairs of players occasionally swap positions. Hugo and Claire trade positions. Then, Alice and Iris trade positions. Then, Hugo and Bob trade positions. Then, Bob and Hugo trade positions. Then, Iris and Eve trade positions. Then, Fred and Alice trade positions. Then, Alice and Juno trade positions. Then, Kai and Eve trade positions. Then, Alice and Fred trade positions. Then, Claire and Alice trade positions. Then, Juno and Eve trade positions. Then, Eve and Dave trade positions. Then, Iris and Eve trade positions. Then, Juno and Hugo trade positions. Then, Juno and Gwen trade positions. Then, Dave and Juno trade positions. Then, Alice and Eve trade positions. Then, Claire and Dave trade positions. Then, Kai and Alice trade positions. Then, Alice and Gwen trade positions. Then, Iris and Fred trade positions. Then, Alice and Iris trade positions. Then, Eve and Claire trade positions. Finally, Claire and Hugo trade positions. At the end of the match, Eve is playing\nOptions:\n(A) holding midfielder\n(B) defensive midfielder\n(C) left back\n(D) striker\n(E) left winger\n(F) benchwarmer\n(G) right back\n(H) goalkeeper\n(I) right winger\n(J) center midfielder\n(K) sweeper",
+      "answer": "G",
+      "answer_kind": "option",
+      "source_index": 3,
+      "reference": {
+        "start": {
+          "Alice": "holding midfielder",
+          "Bob": "defensive midfielder",
+          "Claire": "left back",
+          "Dave": "striker",
+          "Eve": "left winger",
+          "Fred": "benchwarmer",
+          "Gwen": "right back",
+          "Hugo": "goalkeeper",
+          "Iris": "right winger",
+          "Juno": "center midfielder",
+          "Kai": "sweeper"
+        },
+        "swaps": [
+          [
+            "Hugo",
+            "Claire"
+          ],
+          [
+            "Alice",
+            "Iris"
+          ],
+          [
+            "Hugo",
+            "Bob"
+          ],
+          [
+            "Bob",
+            "Hugo"
+          ],
+          [
+            "Iris",
+            "Eve"
+          ],
+          [
+            "Fred",
+            "Alice"
+          ],
+          [
+            "Alice",
+            "Juno"
+          ],
+          [
+            "Kai",
+            "Eve"
+          ],
+          [
+            "Alice",
+            "Fred"
+          ],
+          [
+            "Claire",
+            "Alice"
+          ],
+          [
+            "Juno",
+            "Eve"
+          ],
+          [
+            "Eve",
+            "Dave"
+          ],
+          [
+            "Iris",
+            "Eve"
+          ],
+          [
+            "Juno",
+            "Hugo"
+          ],
+          [
+            "Juno",
+            "Gwen"
+          ],
+          [
+            "Dave",
+            "Juno"
+          ],
+          [
+            "Alice",
+            "Eve"
+          ],
+          [
+            "Claire",
+            "Dave"
+          ],
+          [
+            "Kai",
+            "Alice"
+          ],
+          [
+            "Alice",
+            "Gwen"
+          ],
+          [
+            "Iris",
+            "Fred"
+          ],
+          [
+            "Alice",
+            "Iris"
+          ],
+          [
+            "Eve",
+            "Claire"
+          ],
+          [
+            "Claire",
+            "Hugo"
+          ]
+        ],
+        "target": "Eve",
+        "final_position": "right back",
+        "gold_letter": "G",
+        "answer_kind": "option",
+        "answer": "G",
+        "tier": 5
+      },
+      "sha256": "5bcc7d41a8bb67cb71e25f9337613bcafe58f6c95c743d024049a9c37a48f3a9"
+    },
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:4",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing holding midfielder; Bob is playing left back; Claire is playing center midfielder; Dave is playing striker; Eve is playing benchwarmer; Fred is playing left winger; Gwen is playing right winger; Hugo is playing defensive midfielder; Iris is playing sweeper; Juno is playing goalkeeper; Kai is playing right back.\nAs the game progresses, pairs of players occasionally swap positions. Bob and Alice trade positions. Then, Claire and Iris trade positions. Then, Juno and Fred trade positions. Then, Dave and Claire trade positions. Then, Gwen and Alice trade positions. Then, Fred and Bob trade positions. Then, Gwen and Eve trade positions. Then, Kai and Iris trade positions. Then, Bob and Alice trade positions. Then, Juno and Gwen trade positions. Then, Juno and Eve trade positions. Then, Hugo and Kai trade positions. Then, Gwen and Fred trade positions. Then, Bob and Hugo trade positions. Then, Gwen and Fred trade positions. Then, Claire and Alice trade positions. Then, Hugo and Alice trade positions. Then, Iris and Hugo trade positions. Then, Bob and Kai trade positions. Then, Kai and Hugo trade positions. Then, Fred and Eve trade positions. Then, Iris and Fred trade positions. Then, Alice and Gwen trade positions. Finally, Juno and Eve trade positions. At the end of the match, Hugo is playing\nOptions:\n(A) holding midfielder\n(B) left back\n(C) center midfielder\n(D) striker\n(E) benchwarmer\n(F) left winger\n(G) right winger\n(H) defensive midfielder\n(I) sweeper\n(J) goalkeeper\n(K) right back",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 4,
+      "reference": {
+        "start": {
+          "Alice": "holding midfielder",
+          "Bob": "left back",
+          "Claire": "center midfielder",
+          "Dave": "striker",
+          "Eve": "benchwarmer",
+          "Fred": "left winger",
+          "Gwen": "right winger",
+          "Hugo": "defensive midfielder",
+          "Iris": "sweeper",
+          "Juno": "goalkeeper",
+          "Kai": "right back"
+        },
+        "swaps": [
+          [
+            "Bob",
+            "Alice"
+          ],
+          [
+            "Claire",
+            "Iris"
+          ],
+          [
+            "Juno",
+            "Fred"
+          ],
+          [
+            "Dave",
+            "Claire"
+          ],
+          [
+            "Gwen",
+            "Alice"
+          ],
+          [
+            "Fred",
+            "Bob"
+          ],
+          [
+            "Gwen",
+            "Eve"
+          ],
+          [
+            "Kai",
+            "Iris"
+          ],
+          [
+            "Bob",
+            "Alice"
+          ],
+          [
+            "Juno",
+            "Gwen"
+          ],
+          [
+            "Juno",
+            "Eve"
+          ],
+          [
+            "Hugo",
+            "Kai"
+          ],
+          [
+            "Gwen",
+            "Fred"
+          ],
+          [
+            "Bob",
+            "Hugo"
+          ],
+          [
+            "Gwen",
+            "Fred"
+          ],
+          [
+            "Claire",
+            "Alice"
+          ],
+          [
+            "Hugo",
+            "Alice"
+          ],
+          [
+            "Iris",
+            "Hugo"
+          ],
+          [
+            "Bob",
+            "Kai"
+          ],
+          [
+            "Kai",
+            "Hugo"
+          ],
+          [
+            "Fred",
+            "Eve"
+          ],
+          [
+            "Iris",
+            "Fred"
+          ],
+          [
+            "Alice",
+            "Gwen"
+          ],
+          [
+            "Juno",
+            "Eve"
+          ]
+        ],
+        "target": "Hugo",
+        "final_position": "center midfielder",
+        "gold_letter": "C",
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "1b3bc3f149cb569a65975b046d64327788bc24dd1311780bdf715134d04c4122"
+    },
+    {
+      "id": "deep:tracking_shuffled_objects_eleven_objects:5",
+      "family": "tracking_shuffled_objects_eleven_objects",
+      "category": "logic",
+      "domain": "对象跟踪",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Alice, Bob, Claire, Dave, Eve, Fred, Gwen, Hugo, Iris, Juno, and Kai are on the same team in a soccer match. At the start of the match, they are each assigned to a position: Alice is playing right back; Bob is playing goalkeeper; Claire is playing center midfielder; Dave is playing benchwarmer; Eve is playing holding midfielder; Fred is playing left winger; Gwen is playing sweeper; Hugo is playing striker; Iris is playing right winger; Juno is playing left back; Kai is playing defensive midfielder.\nAs the game progresses, pairs of players occasionally swap positions. Hugo and Iris trade positions. Then, Iris and Kai trade positions. Then, Dave and Juno trade positions. Then, Gwen and Eve trade positions. Then, Alice and Bob trade positions. Then, Dave and Iris trade positions. Then, Fred and Alice trade positions. Then, Juno and Dave trade positions. Then, Dave and Hugo trade positions. Then, Gwen and Juno trade positions. Then, Dave and Alice trade positions. Then, Gwen and Hugo trade positions. Then, Bob and Juno trade positions. Then, Fred and Juno trade positions. Then, Iris and Fred trade positions. Then, Iris and Juno trade positions. Then, Juno and Gwen trade positions. Then, Eve and Claire trade positions. Then, Alice and Gwen trade positions. Then, Iris and Bob trade positions. Then, Juno and Kai trade positions. Then, Alice and Gwen trade positions. Then, Juno and Gwen trade positions. Finally, Fred and Claire trade positions. At the end of the match, Gwen is playing\nOptions:\n(A) right back\n(B) goalkeeper\n(C) center midfielder\n(D) benchwarmer\n(E) holding midfielder\n(F) left winger\n(G) sweeper\n(H) striker\n(I) right winger\n(J) left back\n(K) defensive midfielder",
+      "answer": "H",
+      "answer_kind": "option",
+      "source_index": 5,
+      "reference": {
+        "start": {
+          "Alice": "right back",
+          "Bob": "goalkeeper",
+          "Claire": "center midfielder",
+          "Dave": "benchwarmer",
+          "Eve": "holding midfielder",
+          "Fred": "left winger",
+          "Gwen": "sweeper",
+          "Hugo": "striker",
+          "Iris": "right winger",
+          "Juno": "left back",
+          "Kai": "defensive midfielder"
+        },
+        "swaps": [
+          [
+            "Hugo",
+            "Iris"
+          ],
+          [
+            "Iris",
+            "Kai"
+          ],
+          [
+            "Dave",
+            "Juno"
+          ],
+          [
+            "Gwen",
+            "Eve"
+          ],
+          [
+            "Alice",
+            "Bob"
+          ],
+          [
+            "Dave",
+            "Iris"
+          ],
+          [
+            "Fred",
+            "Alice"
+          ],
+          [
+            "Juno",
+            "Dave"
+          ],
+          [
+            "Dave",
+            "Hugo"
+          ],
+          [
+            "Gwen",
+            "Juno"
+          ],
+          [
+            "Dave",
+            "Alice"
+          ],
+          [
+            "Gwen",
+            "Hugo"
+          ],
+          [
+            "Bob",
+            "Juno"
+          ],
+          [
+            "Fred",
+            "Juno"
+          ],
+          [
+            "Iris",
+            "Fred"
+          ],
+          [
+            "Iris",
+            "Juno"
+          ],
+          [
+            "Juno",
+            "Gwen"
+          ],
+          [
+            "Eve",
+            "Claire"
+          ],
+          [
+            "Alice",
+            "Gwen"
+          ],
+          [
+            "Iris",
+            "Bob"
+          ],
+          [
+            "Juno",
+            "Kai"
+          ],
+          [
+            "Alice",
+            "Gwen"
+          ],
+          [
+            "Juno",
+            "Gwen"
+          ],
+          [
+            "Fred",
+            "Claire"
+          ]
+        ],
+        "target": "Gwen",
+        "final_position": "striker",
+        "gold_letter": "H",
+        "answer_kind": "option",
+        "answer": "H",
+        "tier": 5
+      },
+      "sha256": "33dd410024d17aa327a1f928cdccfb7f84d39ffc867dbad80209c773465354ea"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:0",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Ben finished above Hugo. Fay finished above Ida. Ana finished above Ben. Gus finished above Ana. Ida finished above Gus. Hugo finished above Dana. Dana finished above Eve. Dana finished above Cy. Cy finished above Eve. Who finished eighth?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "order": [
+          "Fay",
+          "Ida",
+          "Gus",
+          "Ana",
+          "Ben",
+          "Hugo",
+          "Dana",
+          "Cy",
+          "Eve"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Ben",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Fay",
+              "Ida"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ana",
+              "Ben"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Dana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Eve"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Cy"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Cy",
+              "Eve"
+            ]
+          ]
+        ],
+        "question_rank": 7,
+        "answer_name": "Cy",
+        "gold_letter": "C",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "eb0c29cc1b8c3b0d975575f4e0fdb8611993f5db9471798b16ce254317a6b170"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:1",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Fay finished above Gus. Eve finished above Fay. Ida finished above Eve. Gus finished above Ana. Hugo finished above Ida. Dana finished above Hugo. Ana finished above Cy. Ben finished above Hugo. Dana finished above Ben. Who finished third?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "H",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "order": [
+          "Dana",
+          "Ben",
+          "Hugo",
+          "Ida",
+          "Eve",
+          "Fay",
+          "Gus",
+          "Ana",
+          "Cy"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Fay",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Eve",
+              "Fay"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Eve"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Ida"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ana",
+              "Cy"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ben",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Ben"
+            ]
+          ]
+        ],
+        "question_rank": 2,
+        "answer_name": "Hugo",
+        "gold_letter": "H",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "H",
+        "tier": 5
+      },
+      "sha256": "186fe0f88454a4595c36dc9b145fc1d8e56a4346653b84832000808342a895e7"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:2",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Dana finished above Cy. Cy finished above Ana. Ben finished above Hugo. Ida finished above Ben. Eve finished above Ida. Hugo finished above Fay. Fay finished above Dana. Gus finished above Ida. Eve finished above Gus. Who finished ninth?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "order": [
+          "Eve",
+          "Gus",
+          "Ida",
+          "Ben",
+          "Hugo",
+          "Fay",
+          "Dana",
+          "Cy",
+          "Ana"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Dana",
+              "Cy"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Cy",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ben",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Ben"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Eve",
+              "Ida"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Fay"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Fay",
+              "Dana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Ida"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Eve",
+              "Gus"
+            ]
+          ]
+        ],
+        "question_rank": 8,
+        "answer_name": "Ana",
+        "gold_letter": "A",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "e7afd0f46806a02aab9244abd605e2c4f2f45e4edec63ca46bdb8db2ce3e1071"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:3",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Gus finished above Hugo. Ben finished above Eve. Ida finished above Gus. Eve finished above Ana. Cy finished above Hugo. Fay finished above Cy. Gus finished above Fay. Hugo finished above Dana. Dana finished above Ben. Who finished third?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "F",
+      "answer_kind": "option",
+      "source_index": 3,
+      "reference": {
+        "order": [
+          "Ida",
+          "Gus",
+          "Fay",
+          "Cy",
+          "Hugo",
+          "Dana",
+          "Ben",
+          "Eve",
+          "Ana"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Gus",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ben",
+              "Eve"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Eve",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Cy",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Fay",
+              "Cy"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Fay"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Dana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Ben"
+            ]
+          ]
+        ],
+        "question_rank": 2,
+        "answer_name": "Fay",
+        "gold_letter": "F",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "F",
+        "tier": 5
+      },
+      "sha256": "3a1147aaca4cb015c989c421f9a1b66a940b49f22dbb256852c6f182edaa9502"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:4",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Eve finished above Fay. Fay finished above Gus. Ida finished above Cy. Cy finished above Hugo. Hugo finished above Ana. Dana finished above Gus. Fay finished above Dana. Gus finished above Ben. Ben finished above Ida. Who finished seventh?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 4,
+      "reference": {
+        "order": [
+          "Eve",
+          "Fay",
+          "Dana",
+          "Gus",
+          "Ben",
+          "Ida",
+          "Cy",
+          "Hugo",
+          "Ana"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Eve",
+              "Fay"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Fay",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Cy"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Cy",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Fay",
+              "Dana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Ben"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ben",
+              "Ida"
+            ]
+          ]
+        ],
+        "question_rank": 6,
+        "answer_name": "Cy",
+        "gold_letter": "C",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "27fdf8887a0fd658a9b75693e4a6e8e3b94b935fe26b036bfac2f1552d4c51fb"
+    },
+    {
+      "id": "deep:logical_deduction_nine_objects:5",
+      "family": "logical_deduction_nine_objects",
+      "category": "logic",
+      "domain": "逻辑排序",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nine contestants finished a reading competition in nine distinct places. The statements below are all true and determine the finishing order uniquely. Eve finished above Ida. Gus finished above Ana. Ana finished above Fay. Cy finished above Gus. Ida finished above Hugo. Ben finished above Hugo. Ida finished above Ben. Hugo finished above Dana. Dana finished above Cy. Who finished fifth?\nOptions:\n(A) Ana\n(B) Ben\n(C) Cy\n(D) Dana\n(E) Eve\n(F) Fay\n(G) Gus\n(H) Hugo\n(I) Ida",
+      "answer": "D",
+      "answer_kind": "option",
+      "source_index": 5,
+      "reference": {
+        "order": [
+          "Eve",
+          "Ida",
+          "Ben",
+          "Hugo",
+          "Dana",
+          "Cy",
+          "Gus",
+          "Ana",
+          "Fay"
+        ],
+        "clues": [
+          [
+            "above",
+            [
+              "Eve",
+              "Ida"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Gus",
+              "Ana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ana",
+              "Fay"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Cy",
+              "Gus"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ben",
+              "Hugo"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Ida",
+              "Ben"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Hugo",
+              "Dana"
+            ]
+          ],
+          [
+            "above",
+            [
+              "Dana",
+              "Cy"
+            ]
+          ]
+        ],
+        "question_rank": 4,
+        "answer_name": "Dana",
+        "gold_letter": "D",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "D",
+        "tier": 5
+      },
+      "sha256": "6dfdebe4ae90afc018fb4e1ada336d7cf8ed76125b27d3b7b980f906ccfda18d"
+    },
+    {
+      "id": "deep:multistep_arithmetic_deep:0",
+      "family": "multistep_arithmetic_deep",
+      "category": "math",
+      "domain": "多步算术",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Evaluate the following expression. Show the intermediate results.\n\n((3 + -18) * (7 - 15)) - (-3 * -11) =",
+      "answer": "87",
+      "answer_kind": "integer",
+      "source_index": 0,
+      "reference": {
+        "expression": "((3 + -18) * (7 - 15)) - (-3 * -11)",
+        "value": 87,
+        "answer_kind": "integer",
+        "answer": "87",
+        "tier": 5
+      },
+      "sha256": "ae226e1b9e810f2e7e4833ddda78e2ec38deea5ef62638c0017eb89e7fa30982"
+    },
+    {
+      "id": "deep:multistep_arithmetic_deep:1",
+      "family": "multistep_arithmetic_deep",
+      "category": "math",
+      "domain": "多步算术",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Evaluate the following expression. Show the intermediate results.\n\n((-5 - 5) * (-1 + 10)) + (12 * -2) =",
+      "answer": "-114",
+      "answer_kind": "integer",
+      "source_index": 1,
+      "reference": {
+        "expression": "((-5 - 5) * (-1 + 10)) + (12 * -2)",
+        "value": -114,
+        "answer_kind": "integer",
+        "answer": "-114",
+        "tier": 5
+      },
+      "sha256": "a6509dc1bc1ed632b79591d1d5541282f6eaba6a46f9c2d5b1c32f65c0764783"
+    },
+    {
+      "id": "deep:multistep_arithmetic_deep:2",
+      "family": "multistep_arithmetic_deep",
+      "category": "math",
+      "domain": "多步算术",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Evaluate the following expression. Show the intermediate results.\n\n((-17 * -19) - (15 * 3)) * (10 + -8) =",
+      "answer": "556",
+      "answer_kind": "integer",
+      "source_index": 2,
+      "reference": {
+        "expression": "((-17 * -19) - (15 * 3)) * (10 + -8)",
+        "value": 556,
+        "answer_kind": "integer",
+        "answer": "556",
+        "tier": 5
+      },
+      "sha256": "feb55a990ea928f3aa460da79de5e126fc137102b6c0c6dbc00acb3cc5456a3c"
+    },
+    {
+      "id": "deep:multistep_arithmetic_deep:3",
+      "family": "multistep_arithmetic_deep",
+      "category": "math",
+      "domain": "多步算术",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Evaluate the following expression. Show the intermediate results.\n\n((-16 - 23) * (13 + -6)) + (17 * 18) =",
+      "answer": "33",
+      "answer_kind": "integer",
+      "source_index": 3,
+      "reference": {
+        "expression": "((-16 - 23) * (13 + -6)) + (17 * 18)",
+        "value": 33,
+        "answer_kind": "integer",
+        "answer": "33",
+        "tier": 5
+      },
+      "sha256": "f4219695117d1510b73b75d2481c64a0d683984ced41f766ef6a33d1351e1cd4"
+    },
+    {
+      "id": "deep:inclusion_exclusion_counting:0",
+      "family": "inclusion_exclusion_counting",
+      "category": "math",
+      "domain": "容斥计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "In a reading survey of 95 people, every participant read at least one of three genres or none at all. 48 read fiction, 43 read non-fiction, and 46 read poetry. 14 read both fiction and non-fiction, 21 read both fiction and poetry, and 23 read both non-fiction and poetry (each of those counts includes anyone who read all three), and 5 read all three. How many people read none of the three?",
+      "answer": "11",
+      "answer_kind": "integer",
+      "source_index": 0,
+      "reference": {
+        "patterns": [
+          11,
+          18,
+          11,
+          9,
+          7,
+          16,
+          18,
+          5
+        ],
+        "total": 95,
+        "question": "none",
+        "value": 11,
+        "answer_kind": "integer",
+        "answer": "11",
+        "tier": 5
+      },
+      "sha256": "fde31eea31d93bb19197fedc951808a718e6c835b77c26877848984795a789fe"
+    },
+    {
+      "id": "deep:inclusion_exclusion_counting:1",
+      "family": "inclusion_exclusion_counting",
+      "category": "math",
+      "domain": "容斥计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "In a reading survey of 65 people, every participant read at least one of three genres or none at all. 35 read fiction, 21 read non-fiction, and 26 read poetry. 13 read both fiction and non-fiction, 20 read both fiction and poetry, and 4 read both non-fiction and poetry (each of those counts includes anyone who read all three), and 2 read all three. How many people read exactly one of the three?",
+      "answer": "14",
+      "answer_kind": "integer",
+      "source_index": 1,
+      "reference": {
+        "patterns": [
+          18,
+          4,
+          6,
+          11,
+          4,
+          18,
+          2,
+          2
+        ],
+        "total": 65,
+        "question": "exactly_one",
+        "value": 14,
+        "answer_kind": "integer",
+        "answer": "14",
+        "tier": 5
+      },
+      "sha256": "4853008678685486ece42092d800af57eca5bc9ea295e47ee39ac1f3b4ffb756"
+    },
+    {
+      "id": "deep:inclusion_exclusion_counting:2",
+      "family": "inclusion_exclusion_counting",
+      "category": "math",
+      "domain": "容斥计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "In a reading survey of 81 people, every participant read at least one of three genres or none at all. 33 read fiction, 41 read non-fiction, and 32 read poetry. 21 read both fiction and non-fiction, 13 read both fiction and poetry, and 12 read both non-fiction and poetry (each of those counts includes anyone who read all three), and 4 read all three. How many people read exactly two of the three?",
+      "answer": "34",
+      "answer_kind": "integer",
+      "source_index": 2,
+      "reference": {
+        "patterns": [
+          17,
+          3,
+          12,
+          17,
+          11,
+          9,
+          8,
+          4
+        ],
+        "total": 81,
+        "question": "exactly_two",
+        "value": 34,
+        "answer_kind": "integer",
+        "answer": "34",
+        "tier": 5
+      },
+      "sha256": "30bb9c29f04474c2b40dfb19caa42d95d8b906b9c9677fe4d8b3f35b8f21ab73"
+    },
+    {
+      "id": "deep:inclusion_exclusion_counting:3",
+      "family": "inclusion_exclusion_counting",
+      "category": "math",
+      "domain": "容斥计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "In a reading survey of 77 people, every participant read at least one of three genres or none at all. 37 read fiction, 34 read non-fiction, and 26 read poetry. 10 read both fiction and non-fiction, 12 read both fiction and poetry, and 10 read both non-fiction and poetry (each of those counts includes anyone who read all three), and 2 read all three. How many people read at least one of the three?",
+      "answer": "67",
+      "answer_kind": "integer",
+      "source_index": 3,
+      "reference": {
+        "patterns": [
+          10,
+          17,
+          16,
+          8,
+          6,
+          10,
+          8,
+          2
+        ],
+        "total": 77,
+        "question": "at_least_one",
+        "value": 67,
+        "answer_kind": "integer",
+        "answer": "67",
+        "tier": 5
+      },
+      "sha256": "136a0c7bd8bdf607b91783e943802c4756c0abe504edf7af71347aa2c2d10baf"
+    },
+    {
+      "id": "deep:self_referential_claims:0",
+      "family": "self_referential_claims",
+      "category": "logic",
+      "domain": "自指真假话",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, and Cy — each of these 3 people is either a truth-teller, who makes only true statements, or a liar, who makes only false statements.\nAda says: \"Bob is a liar.\"\nBob says: \"Cy is a liar.\"\nCy says: \"Ada and Bob are of the same type.\"\nHow many of the three are truth-tellers?\nOptions:\n(A) 0\n(B) 1\n(C) 2\n(D) 3",
+      "answer": "B",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "names": [
+          "Ada",
+          "Bob",
+          "Cy"
+        ],
+        "claims": [
+          {
+            "kind": "liar",
+            "speaker": 0,
+            "who": 1
+          },
+          {
+            "kind": "liar",
+            "speaker": 1,
+            "who": 2
+          },
+          {
+            "kind": "same",
+            "speaker": 2,
+            "a": 0,
+            "b": 1
+          }
+        ],
+        "solutions": [
+          [
+            true,
+            false,
+            true
+          ]
+        ],
+        "gold": "1",
+        "answer_kind": "option",
+        "answer": "B",
+        "tier": 5
+      },
+      "sha256": "75cef8eb12abf3224a72f2bfed9936e3a6e0acedcf1fab32d0a7c9a8e78e9d65"
+    },
+    {
+      "id": "deep:self_referential_claims:1",
+      "family": "self_referential_claims",
+      "category": "logic",
+      "domain": "自指真假话",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan — each of these 4 people is either a truth-teller, who makes only true statements, or a liar, who makes only false statements.\nAda says: \"Bob is a liar.\"\nBob says: \"Cy is a liar.\"\nCy says: \"Dan is a liar.\"\nDan says: \"Ada and Cy are of the same type.\"\nHow many of the four are liars?\nOptions:\n(A) 0\n(B) 1\n(C) 2\n(D) 3\n(E) 4",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "names": [
+          "Ada",
+          "Bob",
+          "Cy",
+          "Dan"
+        ],
+        "claims": [
+          {
+            "kind": "liar",
+            "speaker": 0,
+            "who": 1
+          },
+          {
+            "kind": "liar",
+            "speaker": 1,
+            "who": 2
+          },
+          {
+            "kind": "liar",
+            "speaker": 2,
+            "who": 3
+          },
+          {
+            "kind": "same",
+            "speaker": 3,
+            "a": 0,
+            "b": 2
+          }
+        ],
+        "solutions": [
+          [
+            true,
+            false,
+            true,
+            false
+          ]
+        ],
+        "gold": "2",
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "efb9673da94e069c3706107d5c91086e7e75edc9f288a1a464cf132e329bade9"
+    },
+    {
+      "id": "deep:self_referential_claims:2",
+      "family": "self_referential_claims",
+      "category": "logic",
+      "domain": "自指真假话",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, and Cy — each of these 3 people is either a truth-teller, who makes only true statements, or a liar, who makes only false statements.\nAda says: \"Bob and Cy are of different types.\"\nBob says: \"Ada is a liar.\"\nCy says: \"Ada is a truth-teller.\"\nWhich of the three are truth-tellers?\nOptions:\n(A) Ada only\n(B) Bob only\n(C) Cy only\n(D) Ada and Cy",
+      "answer": "D",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "names": [
+          "Ada",
+          "Bob",
+          "Cy"
+        ],
+        "claims": [
+          {
+            "kind": "diff",
+            "speaker": 0,
+            "a": 1,
+            "b": 2
+          },
+          {
+            "kind": "liar",
+            "speaker": 1,
+            "who": 0
+          },
+          {
+            "kind": "truth",
+            "speaker": 2,
+            "who": 0
+          }
+        ],
+        "solutions": [
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "gold": "Ada and Cy",
+        "answer_kind": "option",
+        "answer": "D",
+        "tier": 5
+      },
+      "sha256": "2a4688d82b21da5c626fbde14bec57f29ba0c29b7ca97ac2d8228c0ac54526d4"
+    },
+    {
+      "id": "deep:self_referential_claims:3",
+      "family": "self_referential_claims",
+      "category": "logic",
+      "domain": "自指真假话",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan — each of these 4 people is either a truth-teller, who makes only true statements, or a liar, who makes only false statements.\nAda says: \"Bob and Cy are of different types.\"\nBob says: \"Ada is a liar.\"\nCy says: \"Dan is a liar.\"\nDan says: \"Bob is a liar.\"\nHow many of the four are truth-tellers?\nOptions:\n(A) 0\n(B) 1\n(C) 2\n(D) 3",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 3,
+      "reference": {
+        "names": [
+          "Ada",
+          "Bob",
+          "Cy",
+          "Dan"
+        ],
+        "claims": [
+          {
+            "kind": "diff",
+            "speaker": 0,
+            "a": 1,
+            "b": 2
+          },
+          {
+            "kind": "liar",
+            "speaker": 1,
+            "who": 0
+          },
+          {
+            "kind": "liar",
+            "speaker": 2,
+            "who": 3
+          },
+          {
+            "kind": "liar",
+            "speaker": 3,
+            "who": 1
+          }
+        ],
+        "solutions": [
+          [
+            true,
+            false,
+            false,
+            true
+          ]
+        ],
+        "gold": "2",
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "28fa68d4ac981411bc688f7c2935068fd3fde9519f1ee562ecc14cc918ae367a"
+    },
+    {
+      "id": "deep:invariant_reasoning:0",
+      "family": "invariant_reasoning",
+      "category": "logic",
+      "domain": "不变量推理",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "120 lamps stand in a row, all switched off. In round k, for k = 1, 2, ..., 120, you toggle every lamp whose position is a multiple of k. How many lamps are on after round 120?\nOptions:\n(A) 10\n(B) 11\n(C) 12\n(D) 60",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "lamps": 120,
+        "on": 10,
+        "argument": "a lamp is toggled once per divisor, so it ends on iff it has an oddnumber of divisors, i.e. iff its position is a perfect square",
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "ab23b7f19c8125a15103cb2d94cd0185561caff26e85da9e7db0bb99797db971"
+    },
+    {
+      "id": "deep:invariant_reasoning:1",
+      "family": "invariant_reasoning",
+      "category": "logic",
+      "domain": "不变量推理",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "A token starts at position 0 on the integer line. Each move changes its position by exactly +3 or exactly -5.\nIs it possible for the token to be at position 4 after exactly 12 moves?\nOptions:\n(A) Yes\n(B) No",
+      "answer": "true",
+      "answer_kind": "boolean",
+      "source_index": 1,
+      "reference": {
+        "step": 3,
+        "other": -5,
+        "moves": 12,
+        "target": 4,
+        "reachable": [
+          -60,
+          -52,
+          -44,
+          -36,
+          -28,
+          -20,
+          -12,
+          -4,
+          4,
+          12,
+          20,
+          28,
+          36
+        ],
+        "argument": "3a - 5(12 - a) = 8a - 60, so only positions congruent to 4 mod 8 arereachable",
+        "answer_kind": "boolean",
+        "answer": "true",
+        "tier": 5
+      },
+      "sha256": "5e7aa92e0b54e17a38a62643f2f1870f7cc1b32e16ba0e13f6c11cf4a20d7e7f"
+    },
+    {
+      "id": "deep:invariant_reasoning:2",
+      "family": "invariant_reasoning",
+      "category": "logic",
+      "domain": "不变量推理",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "On a chalkboard are the numbers 1, 2, 3, ..., 10. Each minute you erase two of the numbers a and b and write |a - b| in their place. After nine minutes exactly one number remains.\nWhich of the following could that number be?\nOptions:\n(A) 0\n(B) 2\n(C) 4\n(D) 5",
+      "answer": "D",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "start": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "achievable": [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        "gold": 5,
+        "argument": "|a - b| has the same parity as a + b, so the total parity isinvariant; 1+...+10 = 55 is odd, so the last number is odd",
+        "answer_kind": "option",
+        "answer": "D",
+        "tier": 5
+      },
+      "sha256": "22c51c5ca6614ed3a97fb715c6795b0148694479f68e54e04b3223f741d9c2da"
+    },
+    {
+      "id": "deep:logic_grid:0",
+      "family": "logic_grid",
+      "category": "logic",
+      "domain": "逻辑网格",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan each have one colour, one pet, and one home city. The four colours are red, blue, green, and gold; the four pets are cat, dog, fish, and bird; the four cities are Rome, Oslo, Lima, and Cairo. No two people share a colour, a pet, or a city.\n- The person whose city is Rome has the cat.\n- Ada's colour is not green.\n- The person whose city is Oslo is blue.\n- Dan's city is Cairo.\n- The person whose city is Lima has the fish.\n- The person whose pet is bird lives in Cairo.\n- Cy's pet is not dog.\n- The person whose city is Lima is green.\n- Dan's colour is not red.\n- Ada's city is not Oslo.\nWhose city is Rome?\nOptions:\n(A) Ada\n(B) Bob\n(C) Cy\n(D) Dan",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "solution": {
+          "colour": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pet": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "city": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "clues": [
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 0,
+            "b": "pet",
+            "w": 0
+          },
+          {
+            "type": "is_not",
+            "p": 0,
+            "a": "colour",
+            "v": 2
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 1,
+            "b": "colour",
+            "w": 1
+          },
+          {
+            "type": "is",
+            "p": 3,
+            "a": "city",
+            "v": 3
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 2,
+            "b": "pet",
+            "w": 2
+          },
+          {
+            "type": "owner",
+            "a": "pet",
+            "v": 3,
+            "b": "city",
+            "w": 3
+          },
+          {
+            "type": "is_not",
+            "p": 2,
+            "a": "pet",
+            "v": 1
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 2,
+            "b": "colour",
+            "w": 2
+          },
+          {
+            "type": "is_not",
+            "p": 3,
+            "a": "colour",
+            "v": 0
+          },
+          {
+            "type": "is_not",
+            "p": 0,
+            "a": "city",
+            "v": 1
+          }
+        ],
+        "ask": {
+          "p": 0,
+          "a": "city"
+        },
+        "gold_person": "Ada",
+        "gold_value": "Rome",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "d43cc29f80bbc8ff624bd11969e78283eafd147284b25aaf704339b21ea38f0b"
+    },
+    {
+      "id": "deep:logic_grid:1",
+      "family": "logic_grid",
+      "category": "logic",
+      "domain": "逻辑网格",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan each have one colour, one pet, and one home city. The four colours are red, blue, green, and gold; the four pets are cat, dog, fish, and bird; the four cities are Rome, Oslo, Lima, and Cairo. No two people share a colour, a pet, or a city.\n- The person whose colour is red has the bird.\n- Ada's city is not Rome.\n- Dan's pet is dog.\n- Cy's colour is not blue.\n- Cy's colour is not red.\n- The person whose colour is red lives in Lima.\n- Ada's pet is fish.\n- The person whose city is Oslo has the cat.\n- The person whose colour is green lives in Rome.\nWhose pet is cat?\nOptions:\n(A) Ada\n(B) Bob\n(C) Cy\n(D) Dan",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "solution": {
+          "colour": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "pet": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "city": [
+            3,
+            2,
+            1,
+            0
+          ]
+        },
+        "clues": [
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 0,
+            "b": "pet",
+            "w": 3
+          },
+          {
+            "type": "is_not",
+            "p": 0,
+            "a": "city",
+            "v": 0
+          },
+          {
+            "type": "is",
+            "p": 3,
+            "a": "pet",
+            "v": 1
+          },
+          {
+            "type": "is_not",
+            "p": 2,
+            "a": "colour",
+            "v": 1
+          },
+          {
+            "type": "is_not",
+            "p": 2,
+            "a": "colour",
+            "v": 0
+          },
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 0,
+            "b": "city",
+            "w": 2
+          },
+          {
+            "type": "is",
+            "p": 0,
+            "a": "pet",
+            "v": 2
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 1,
+            "b": "pet",
+            "w": 0
+          },
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 2,
+            "b": "city",
+            "w": 0
+          }
+        ],
+        "ask": {
+          "p": 2,
+          "a": "pet"
+        },
+        "gold_person": "Cy",
+        "gold_value": "cat",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "b8aa99ce50517e8627720cee29c504946aa9aa43c08c339031c48ed58c19f8b7"
+    },
+    {
+      "id": "deep:logic_grid:2",
+      "family": "logic_grid",
+      "category": "logic",
+      "domain": "逻辑网格",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan each have one colour, one pet, and one home city. The four colours are red, blue, green, and gold; the four pets are cat, dog, fish, and bird; the four cities are Rome, Oslo, Lima, and Cairo. No two people share a colour, a pet, or a city.\n- The person whose colour is blue lives in Rome.\n- Ada's pet is dog.\n- The person whose city is Lima is gold.\n- Dan's pet is not cat.\n- The person whose colour is green has the cat.\n- The person whose pet is fish lives in Oslo.\n- Cy's colour is blue.\nWhose colour is red?\nOptions:\n(A) Ada\n(B) Bob\n(C) Cy\n(D) Dan",
+      "answer": "D",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "solution": {
+          "colour": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "pet": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "city": [
+            2,
+            3,
+            0,
+            1
+          ]
+        },
+        "clues": [
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 1,
+            "b": "city",
+            "w": 0
+          },
+          {
+            "type": "is",
+            "p": 0,
+            "a": "pet",
+            "v": 1
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 2,
+            "b": "colour",
+            "w": 3
+          },
+          {
+            "type": "is_not",
+            "p": 3,
+            "a": "pet",
+            "v": 0
+          },
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 2,
+            "b": "pet",
+            "w": 0
+          },
+          {
+            "type": "owner",
+            "a": "pet",
+            "v": 2,
+            "b": "city",
+            "w": 1
+          },
+          {
+            "type": "is",
+            "p": 2,
+            "a": "colour",
+            "v": 1
+          }
+        ],
+        "ask": {
+          "p": 3,
+          "a": "colour"
+        },
+        "gold_person": "Dan",
+        "gold_value": "red",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "D",
+        "tier": 5
+      },
+      "sha256": "307efb64c8b2e4809c1daaa6372e38d61dea87efd22b362254c37e1701a02c11"
+    },
+    {
+      "id": "deep:logic_grid:3",
+      "family": "logic_grid",
+      "category": "logic",
+      "domain": "逻辑网格",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Ada, Bob, Cy, and Dan each have one colour, one pet, and one home city. The four colours are red, blue, green, and gold; the four pets are cat, dog, fish, and bird; the four cities are Rome, Oslo, Lima, and Cairo. No two people share a colour, a pet, or a city.\n- Bob's city is not Lima.\n- Cy's city is Cairo.\n- The person whose colour is red lives in Cairo.\n- The person whose pet is bird lives in Oslo.\n- Bob's pet is not bird.\n- Dan's colour is not green.\n- The person whose colour is gold has the fish.\n- The person whose city is Lima is blue.\n- The person whose pet is cat is blue.\nWhose city is Rome?\nOptions:\n(A) Ada\n(B) Bob\n(C) Cy\n(D) Dan",
+      "answer": "B",
+      "answer_kind": "option",
+      "source_index": 3,
+      "reference": {
+        "solution": {
+          "colour": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "pet": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "city": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "clues": [
+          {
+            "type": "is_not",
+            "p": 1,
+            "a": "city",
+            "v": 2
+          },
+          {
+            "type": "is",
+            "p": 2,
+            "a": "city",
+            "v": 3
+          },
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 0,
+            "b": "city",
+            "w": 3
+          },
+          {
+            "type": "owner",
+            "a": "pet",
+            "v": 3,
+            "b": "city",
+            "w": 1
+          },
+          {
+            "type": "is_not",
+            "p": 1,
+            "a": "pet",
+            "v": 3
+          },
+          {
+            "type": "is_not",
+            "p": 3,
+            "a": "colour",
+            "v": 2
+          },
+          {
+            "type": "owner",
+            "a": "colour",
+            "v": 3,
+            "b": "pet",
+            "w": 2
+          },
+          {
+            "type": "owner",
+            "a": "city",
+            "v": 2,
+            "b": "colour",
+            "w": 1
+          },
+          {
+            "type": "owner",
+            "a": "pet",
+            "v": 0,
+            "b": "colour",
+            "w": 1
+          }
+        ],
+        "ask": {
+          "p": 1,
+          "a": "city"
+        },
+        "gold_person": "Bob",
+        "gold_value": "Rome",
+        "unique": true,
+        "answer_kind": "option",
+        "answer": "B",
+        "tier": 5
+      },
+      "sha256": "d7131026a3df50896d0fef66d828921b9f3705b02873ac1668a740ab49ba1f8d"
+    },
+    {
+      "id": "deep:optimal_play_game:0",
+      "family": "optimal_play_game",
+      "category": "logic",
+      "domain": "必胜策略",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Four piles hold 4, 7, 9, 12 stones. A move removes exactly 1, 3, 4 stones from one pile, or fewer if the pile is smaller. The player who takes the last stone wins. Both players play optimally.\nWho wins from the starting position?\nOptions:\n(A) The player who moves first\n(B) The player who moves second\n(C) It depends on which pile is reduced first\n(D) Neither player can force a win",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "piles": [
+          4,
+          7,
+          9,
+          12
+        ],
+        "moves": [
+          1,
+          3,
+          4
+        ],
+        "first_wins": true,
+        "argument": "no closed form applies, so the position is settled by a full win/loss search over the reachable pile states",
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "c1526d4a1f7053893949cc953ebe4023adf355313b898fcd6189803bea491df0"
+    },
+    {
+      "id": "deep:weighing_problem:0",
+      "family": "weighing_problem",
+      "category": "math",
+      "domain": "天平称重",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "You have 27 coins that look identical. Exactly one is heavier than the other 26, and you know that it is heavier rather than lighter. A balance scale compares two groups and tells you only which side is heavier, or that they balance.\nWhat is the smallest number of weighings that guarantees finding the heavy coin?\nOptions:\n(A) 2\n(B) 3\n(C) 4\n(D) 5",
+      "answer": "B",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "coins": 27,
+        "direction": "known heavier",
+        "weighings": 3,
+        "argument": "each weighing has three outcomes, so k weighings separate at most3**k coins; 3**3 = 27 and splitting into three equal groups achievesit",
+        "answer_kind": "option",
+        "answer": "B",
+        "tier": 5
+      },
+      "sha256": "a648ca3ce4466ab2c98d6750c366ac88bd39c0dfaa416c464239395796869498"
+    },
+    {
+      "id": "deep:weighing_problem:1",
+      "family": "weighing_problem",
+      "category": "math",
+      "domain": "天平称重",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "You have 12 coins that look identical. Exactly one differs in weight from the others, but you do not know whether it is heavier or lighter. A balance scale tells you only which side is heavier, or that they balance.\nWhat is the smallest number of weighings that guarantees finding the odd coin and deciding whether it is heavier or lighter?\nOptions:\n(A) 2\n(B) 3\n(C) 4\n(D) 5",
+      "answer": "B",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "coins": 12,
+        "direction": "unknown",
+        "weighings": 3,
+        "possibilities": 24,
+        "argument": "there are 2n = 24 possible answers and k weighings give at most 3**k outcomes, so k = 3 is the floor; 3**2 = 9 is too few, and the classic 12-coin strategy achieves it",
+        "answer_kind": "option",
+        "answer": "B",
+        "tier": 5
+      },
+      "sha256": "add8b51da642a0d46bd1d27c28cf4ffb14f2e67d7967a30c65ade35c7a6d7e19"
+    },
+    {
+      "id": "deep:constrained_permutation_count:0",
+      "family": "constrained_permutation_count",
+      "category": "math",
+      "domain": "约束计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "How many orderings of the numbers 1, 2, ..., 7 have no two consecutive integers next to each other, in either order?\nFor example 1 3 5 7 2 6 4 qualifies, while 1 3 2 5 7 6 4 does not.\nOptions:\n(A) 520\n(B) 598\n(C) 646\n(D) 712",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "n": 7,
+        "constraint": "no_adjacent_consecutive",
+        "count": 646,
+        "sample": [
+          1,
+          3,
+          5,
+          2,
+          6,
+          4,
+          7
+        ],
+        "argument": "enumerate all 7! orderings and keep those with no adjacent pairdiffering by 1",
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "7102de6ebbd1be0e462dc39a8cd44eb83fa68705c111c0a71849d21b35b55c7b"
+    },
+    {
+      "id": "deep:constrained_permutation_count:1",
+      "family": "constrained_permutation_count",
+      "category": "math",
+      "domain": "约束计数",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "A fixed point of a permutation is an index that the permutation maps to itself.\nHow many permutations of 0, 1, ..., 7 have exactly 3 fixed points?\nOptions:\n(A) 1176\n(B) 1624\n(C) 2464\n(D) 3360",
+      "answer": "C",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "n": 8,
+        "constraint": "exactly_fixed_points",
+        "fixed_points": 3,
+        "count": 2464,
+        "argument": "choose the 3 fixed points in C(8,3) ways and derangethe rest: C(8,3) * D(5) = 56 * 44",
+        "answer_kind": "option",
+        "answer": "C",
+        "tier": 5
+      },
+      "sha256": "a198842112e06b9754957d2eb6c31f7bd36762d58a0e77c3bd074c3c53f55e3b"
+    },
+    {
+      "id": "deep:pragmatic_inference:0",
+      "family": "pragmatic_inference",
+      "category": "language",
+      "domain": "语用与隐含前提",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Dana asked whether the new bridge could carry a loaded truck. The engineer replied, \"It passed every load test we have run.\" Dana concluded that the bridge was safe for that truck.\nWhich assumption must be true for Dana's conclusion to follow?\nOptions:\n(A) At least one load test resembles the load the truck will put on the bridge\n(B) The engineer has run more load tests than any other engineer\n(C) The bridge was built from the same materials as earlier bridges\n(D) Load tests are more reliable than computer simulations",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 0,
+      "reference": {
+        "options": [
+          "At least one load test resembles the load the truck will put on the bridge",
+          "The engineer has run more load tests than any other engineer",
+          "The bridge was built from the same materials as earlier bridges",
+          "Load tests are more reliable than computer simulations"
+        ],
+        "gold": "At least one load test resembles the load the truck will put on the bridge",
+        "why": "The engineer's evidence covers only the tests that exist; Dana needs the truck'sload to be represented among them.",
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "13f6e2bc12cf0fb3435ad75cab4b4776c9ba170da85447bf8a7f9599ef90e449"
+    },
+    {
+      "id": "deep:pragmatic_inference:1",
+      "family": "pragmatic_inference",
+      "category": "language",
+      "domain": "语用与隐含前提",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "After the team's fourth straight loss, the coach said, \"Well, at least nobody's injured.\"\nWhat does the coach's remark mainly convey?\nOptions:\n(A) Injuries matter more to the coach than winning\n(B) The coach is confident about the next match\n(C) The team played well despite the losses\n(D) The injury list is the only good news currently available",
+      "answer": "D",
+      "answer_kind": "option",
+      "source_index": 1,
+      "reference": {
+        "options": [
+          "Injuries matter more to the coach than winning",
+          "The coach is confident about the next match",
+          "The team played well despite the losses",
+          "The injury list is the only good news currently available"
+        ],
+        "gold": "The injury list is the only good news currently available",
+        "why": "\"At least\" marks the remark as the remaining consolation, not as a ranking of importance or a prediction.",
+        "answer_kind": "option",
+        "answer": "D",
+        "tier": 5
+      },
+      "sha256": "f53d711344aba1f4f5658aa5e319704313959ced54f2dafe15f95c24810bbdf8"
+    },
+    {
+      "id": "deep:pragmatic_inference:2",
+      "family": "pragmatic_inference",
+      "category": "language",
+      "domain": "语用与隐含前提",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "Nadia told Wei that she had missed her train because her alarm had failed. Wei said he would call a car for her.\nWho missed the train, and who is arranging the car?\nOptions:\n(A) Nadia missed the train; Wei is arranging a car for Nadia\n(B) Wei missed the train; Nadia is arranging a car for Wei\n(C) Both of them missed their own trains\n(D) Nadia missed the train; Nadia is arranging a car for Wei",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 2,
+      "reference": {
+        "options": [
+          "Nadia missed the train; Wei is arranging a car for Nadia",
+          "Wei missed the train; Nadia is arranging a car for Wei",
+          "Both of them missed their own trains",
+          "Nadia missed the train; Nadia is arranging a car for Wei"
+        ],
+        "gold": "Nadia missed the train; Wei is arranging a car for Nadia",
+        "why": "Both pronouns resolve to the speaker in the first sentence, and Wei's offer takesNadia as its recipient.",
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "4734c87573a1c47b0036292432aaccff089158d69d7b619b6f89818cb560f33f"
+    },
+    {
+      "id": "deep:pragmatic_inference:3",
+      "family": "pragmatic_inference",
+      "category": "language",
+      "domain": "语用与隐含前提",
+      "tier": 5,
+      "track": "deep",
+      "prompt": "A reviewer wrote: \"Not every one of the applicants was rejected.\"\nWhich statement means the same thing?\nOptions:\n(A) At least one applicant was accepted\n(B) Some applicants were rejected\n(C) No applicant was rejected\n(D) Most applicants were accepted",
+      "answer": "A",
+      "answer_kind": "option",
+      "source_index": 3,
+      "reference": {
+        "options": [
+          "At least one applicant was accepted",
+          "Some applicants were rejected",
+          "No applicant was rejected",
+          "Most applicants were accepted"
+        ],
+        "gold": "At least one applicant was accepted",
+        "why": "Negating a universal rejection leaves at least one accepted applicant; it saysnothing about how many were rejected or accepted overall.",
+        "answer_kind": "option",
+        "answer": "A",
+        "tier": 5
+      },
+      "sha256": "43be8a59d2e7ef199319a88ed1c89e8ec3eefa9d58e9fb3521bd84416f213bb9"
+    }
+  ]
+}
