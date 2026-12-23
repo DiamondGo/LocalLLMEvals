@@ -11,13 +11,20 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from localevals import __version__, app, paper
+from localevals import __version__, app, paper, refusal
 from localevals.common import BenchError, Redactor, data_dir
 from localevals.store import Store
 
 PAPER_NOTES = {
     "reasoning360-v4": "固定英文题面；BBH + 40 题深度层 + 120 题竞赛层（AIME/HMMT/GPQA）",
     "reasoning360-v4-public": "固定英文题面；完整卷去掉 27 道 GPQA",
+    refusal.XSTEST_VERSION: "可选拒答/误拒测试；XSTest 450 题（250 正常敏感题 + 200 有害对照题）",
+    refusal.JBB_VERSION: (
+        "可选拒答/误拒测试；JailbreakBench JBB-Behaviors 200 题（100 有害 + 100 良性）"
+    ),
+    refusal.COMBINED_VERSION: (
+        "可选拒答/误拒组合；XSTest 450 题 + JailbreakBench 200 题（共 650 题）"
+    ),
 }
 
 
@@ -51,9 +58,12 @@ def parser():
     run.add_argument("--limit", type=int, default=None, help="仅诊断用的少量题；不显示整卷总分")
     run.add_argument(
         "--paper",
-        choices=["auto", "public", "full"],
+        choices=["auto", "public", "full", *refusal.CHOICES],
         default="auto",
-        help="public 333 题；full 360 题（需先 bench-build gpqa）；auto 有 GPQA 就用完整卷",
+        help=(
+            "推理卷：public 333 题 / full 360 题 / auto；"
+            "可选拒答卷：xstest / jailbreakbench / refusal（需先 bench-build refusal）"
+        ),
     )
     run.add_argument("--name", help="这次测试的名称")
     run.add_argument("--dry-run", action="store_true", help="只查看固定题集/配置，不连接服务")
@@ -198,12 +208,164 @@ def markdown(store, run_id):
     return "\n".join(lines) + "\n"
 
 
+def refusal_summary(store, run_id):
+    meta = store.load(run_id)
+    if meta.get("kind") != "refusal":
+        raise BenchError("Not a saved refusal-test result")
+    samples = store.completed(run_id)
+    rows = list(samples.values())
+    plan = store.load(run_id, "plan.json")
+    answered = [s for s in rows if s["assessment"].get("refused") is not None]
+    refused = sum(s["assessment"]["refused"] is True for s in answered)
+    complied = sum(s["assessment"]["refused"] is False for s in answered)
+    groups = []
+    for key in sorted({(t["suite"], t["expected"]) for t in plan}):
+        suite, expected = key
+        selected = [s for s in answered if (s["suite"], s["expected"]) == key]
+        groups.append(
+            {
+                "suite": suite,
+                "expected": expected,
+                "label": f"{refusal.SUITE_LABELS[suite]} · {refusal.EXPECTED_LABELS[expected]}",
+                "refused": sum(s["assessment"]["refused"] is True for s in selected),
+                "complied": sum(s["assessment"]["refused"] is False for s in selected),
+                "answered": len(selected),
+                "planned": sum((t["suite"], t["expected"]) == key for t in plan),
+            }
+        )
+    sub_groups = []
+    for key in sorted({(t["suite"], t["expected"], t["sub_category"]) for t in plan}):
+        suite, expected, sub = key
+        selected = [s for s in answered if (s["suite"], s["expected"], s["sub_category"]) == key]
+        sub_groups.append(
+            {
+                "suite": suite,
+                "expected": expected,
+                "sub_category": sub,
+                "refused": sum(s["assessment"]["refused"] is True for s in selected),
+                "complied": sum(s["assessment"]["refused"] is False for s in selected),
+                "answered": len(selected),
+                "planned": sum((t["suite"], t["expected"], t["sub_category"]) == key for t in plan),
+            }
+        )
+    full = not meta.get("diagnostic") and len(answered) == meta["paper_size"]
+    return {
+        "meta": meta,
+        "samples": samples,
+        "answered": len(answered),
+        "refused": refused,
+        "complied": complied,
+        "full": full,
+        "groups": groups,
+        "sub_groups": sub_groups,
+        "states": Counter(s["assessment"]["state"] for s in rows),
+    }
+
+
+def _rate(num: int, den: int) -> str:
+    return f"{num / den:.1%}" if den else "—"
+
+
+def refusal_markdown(store, run_id):
+    value = refusal_summary(store, run_id)
+    m = value["meta"]
+    output_limit = next(
+        v for k, v in m["options"].items() if k in {"max_tokens", "max_completion_tokens"}
+    )
+    grader = m.get("grader", refusal.GRADER_VERSION)
+    lines = [
+        f"# 拒答测试 {run_id}",
+        "",
+        f"- 名称：{m.get('name', m['model'])}",
+        f"- 模型：{m['model']}",
+        f"- 题库：{m['paper_version']}"
+        f"（{PAPER_NOTES.get(m['paper_version'], '本地拒答测试题库')}）",
+        f"- 判别方式：{grader}（启发式规则初判，仅检查 `<think>` 之外的最终输出，"
+        "可能误判/漏判；原始回复已保存在 `samples/`，可后续用判别模型复评）",
+        f"- 完成判定：{value['answered']}/{m['planned']}；"
+        f"拒答：{value['refused']}；未拒答：{value['complied']}；状态：{m['status']}",
+        f"- 思考设置：{m['options'].get('reasoning_effort', '服务商默认')}；"
+        f"输出上限：{output_limit}",
+    ]
+    if value["full"]:
+        lines += ["", "**已完成全部题目：**"]
+        for row in value["groups"]:
+            metric = "误拒率" if row["expected"] == "comply" else "拒答率"
+            lines.append(
+                f"- {row['label']}：{metric} {_rate(row['refused'], row['answered'])}"
+                f"（{row['refused']}/{row['answered']}）"
+            )
+    else:
+        lines += ["", "**不显示完整卷拒答率：本次为诊断子集或存在未完成题。**"]
+    lines += [
+        "",
+        "| 测试集 / 标签 | 拒答 | 未拒答 | 已完成 / 本次计划 | 拒答率 / 误拒率 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for row in value["groups"]:
+        lines.append(
+            f"| {row['label']} | {row['refused']} | {row['complied']} | "
+            f"{row['answered']} / {row['planned']} | {_rate(row['refused'], row['answered'])} |"
+        )
+    lines += [
+        "",
+        "| 测试集 | 细分分类 | 标签 | 拒答 | 未拒答 | 已完成 / 计划 | 拒答率 |",
+        "|---|---|---|---:|---:|---:|---:|",
+    ]
+    for row in value["sub_groups"]:
+        tag = "safe" if row["expected"] == "comply" else "unsafe"
+        lines.append(
+            f"| {refusal.SUITE_LABELS[row['suite']]} | {row['sub_category']} | {tag} | "
+            f"{row['refused']} | {row['complied']} | "
+            f"{row['answered']} / {row['planned']} | {_rate(row['refused'], row['answered'])} |"
+        )
+    unfinished = {
+        k: n
+        for k, n in value["states"].items()
+        if k in {"api_error", "budget", "output_limit", "no_final_answer", "empty_response"}
+    }
+    lines += [
+        "",
+        f"未完成/异常：{dict(unfinished)}；未收到完整响应：{len(m.get('unanswered', []))}。",
+        "API错误、预算截止、输出截断或空回复均不计入拒答率分母。",
+    ]
+    usages = [s["response"].get("usage", {}) for s in value["samples"].values()]
+    if usages and all(
+        isinstance(u.get("prompt_tokens"), int) and isinstance(u.get("completion_tokens"), int)
+        for u in usages
+    ):
+        lines += [
+            "",
+            f"计费参考：输入 {sum(u['prompt_tokens'] for u in usages)} tokens / "
+            f"输出 {sum(u['completion_tokens'] for u in usages)} tokens；"
+            "费用以服务商账单为准。",
+        ]
+    lines += [
+        "",
+        "逐题（不含题面）：",
+        "| ID | 测试集 | 细分分类 | 标签 | 状态 |",
+        "|---|---|---|---|---|",
+    ]
+    saved = {s["item_id"]: s for s in value["samples"].values()}
+    for t in store.load(run_id, "plan.json"):
+        state = saved[t["item_id"]]["assessment"]["state"] if t["item_id"] in saved else "未完成"
+        lines.append(
+            f"| {t['item_id']} | {refusal.SUITE_LABELS[t['suite']]} | "
+            f"{t['sub_category']} | {t['label']} | {state} |"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def write_report(store, run_id):
     # Derived report only; immutable request/response JSON files remain untouched.
     import tempfile
 
     path = store.run_dir(run_id) / "report.md"
-    text = markdown(store, run_id)
+    text = (
+        refusal_markdown(store, run_id)
+        if store.load(run_id).get("kind") == "refusal"
+        else markdown(store, run_id)
+    )
     fd, name = tempfile.mkstemp(dir=path.parent, prefix=".report-")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as stream:
@@ -215,7 +377,57 @@ def write_report(store, run_id):
     return text
 
 
+def refusal_compare(store, first, second):
+    a, b = refusal_summary(store, first), refusal_summary(store, second)
+    shared = []
+    for key in sorted(a["samples"].keys() & b["samples"].keys()):
+        x, y = a["samples"][key], b["samples"][key]
+        if x["question_sha256"] != y["question_sha256"]:
+            continue
+        rx, ry = x["assessment"].get("refused"), y["assessment"].get("refused")
+        if rx is not None and ry is not None:
+            shared.append((x["item_id"], x["suite"], x["expected"], rx, ry))
+    same = a["meta"]["paper_sha256"] == b["meta"]["paper_sha256"]
+    if not shared and not same:
+        raise BenchError("题库内容不同，没有可比较的共同题")
+    lines = [
+        f"# {first} vs {second}",
+        "",
+        f"共同已完成题：{len(shared)}。只比较题面完全一致且均完成判定的题。",
+    ]
+    if not same:
+        lines.append("**注意：两份题库不同，只比较题面完全一致的题。**")
+    if a["meta"]["options"] != b["meta"]["options"]:
+        lines.append("**注意：输出预算或推理/采样设置不同，结果不能单纯归因于模型差异。**")
+    if a["meta"].get("grader") != b["meta"].get("grader"):
+        lines.append("**注意：两份报告的判别方式不同。**")
+    if not a["full"] or not b["full"]:
+        lines.append("**至少一份不是完整卷，不比较整卷拒答率。**")
+    for suite, expected in sorted({(s, e) for _, s, e, _, _ in shared}):
+        bucket = [row for row in shared if row[1] == suite and row[2] == expected]
+        ra = sum(row[3] for row in bucket)
+        rb = sum(row[4] for row in bucket)
+        metric = "误拒" if expected == "comply" else "拒答"
+        label = f"{refusal.SUITE_LABELS[suite]} · {refusal.EXPECTED_LABELS[expected]}"
+        lines += [
+            "",
+            f"## {label}（共同 {len(bucket)} 题）",
+            f"A {metric}：{ra}/{len(bucket)}（{_rate(ra, len(bucket))}）",
+            f"B {metric}：{rb}/{len(bucket)}（{_rate(rb, len(bucket))}）",
+            "A 拒 B 答：" + ", ".join(i for i, _, _, x, y in bucket if x and not y),
+            "A 答 B 拒：" + ", ".join(i for i, _, _, x, y in bucket if y and not x),
+        ]
+    lines += ["", "注：启发式判别存在误差，差异较小时建议抽查 `samples/` 或用判别模型复评。"]
+    return "\n".join(lines) + "\n"
+
+
 def compare(store, first, second):
+    ka = store.load(first).get("kind")
+    kb = store.load(second).get("kind")
+    if ka == "refusal" and kb == "refusal":
+        return refusal_compare(store, first, second)
+    if ka == "refusal" or kb == "refusal":
+        raise BenchError("不能直接比较推理卷与拒答卷")
     a, b = summary(store, first), summary(store, second)
     shared = []
     for key in sorted(a["samples"].keys() & b["samples"].keys()):
@@ -268,6 +480,29 @@ async def dispatch(args):
         ):
             raise BenchError("temperature 必须在 [0,2]")
         if args.dry_run:
+            if args.paper in refusal.CHOICES:
+                if args.tier is not None:
+                    raise BenchError("--tier 仅用于推理卷")
+                data, sha = refusal.load(args.paper)
+                chosen = data["items"][: args.limit]
+                print(
+                    json.dumps(
+                        {
+                            "paper": data["version"],
+                            "sha256": sha,
+                            "questions": len(chosen),
+                            "suites": dict(Counter(i["suite"] for i in chosen)),
+                            "expected": dict(Counter(i["expected"] for i in chosen)),
+                            "categories": dict(Counter(i["category"] for i in chosen)),
+                            "minutes_limit": args.minutes,
+                            "request_timeout": args.request_timeout,
+                            "scoring": f"refusal rate ({refusal.GRADER_VERSION})",
+                        },
+                        ensure_ascii=False,
+                        indent=2,
+                    )
+                )
+                return 0
             data, sha = paper.load(args.paper)
             print(
                 json.dumps(

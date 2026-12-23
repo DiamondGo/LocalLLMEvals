@@ -11,8 +11,9 @@ import zipfile
 from importlib.resources import files
 from pathlib import Path
 
-from localevals import paper
+from localevals import paper, refusal
 from localevals.build import bbh, competition, deep, sources
+from localevals.build import refusal as refusal_build
 from localevals.build.verify import verify
 from localevals.common import BenchError, data_dir
 
@@ -89,6 +90,44 @@ def cmd_gpqa(args) -> int:
     return 0
 
 
+def cmd_refusal(args) -> int:
+    selected = args.only or list(refusal.SUITE_LABELS)
+    with sources.http_client() as client:
+        for name in selected:
+            pin = sources.PINS[name]
+            print(f"[{name}]")
+            if name == "xstest":
+                items = refusal_build.build_xstest(
+                    sources.fetch_xstest(client), expected_rows=pin["rows"]
+                )
+            else:
+                items = refusal_build.build_jailbreakbench(
+                    sources.fetch_jailbreakbench(client),
+                    expected_rows={k: v["rows"] for k, v in pin["files"].items()},
+                )
+            path = refusal.suite_path(name)
+            write(
+                path,
+                dump(
+                    {
+                        "suite": name,
+                        "repo": pin["repo"],
+                        "revision": pin["revision"],
+                        "file": pin["file"]
+                        if "file" in pin
+                        else {k: v["file"] for k, v in pin["files"].items()},
+                        "source_sha256": refusal.source_sha(pin),
+                        "license": pin["license"],
+                        "count": len(items),
+                        "items": items,
+                    }
+                ),
+            )
+            path.chmod(0o600)
+            print(f"  {len(items)} 题 -> {path}（仅供本机评测，未写入仓库）")
+    return 0
+
+
 def cmd_resources(args) -> int:
     changed = False
     for name in args.only or SECTIONS:
@@ -131,14 +170,14 @@ def cmd_check_updates(args) -> int:
     hf = os.environ.get("HF_ENDPOINT", "https://huggingface.co").rstrip("/")
     pins = sources.PINS
     with sources.http_client() as client:
-        for name in ("bbh", "gpqa"):
+        for name in ("bbh", "gpqa", "xstest"):
             repo = pins[name]["repo"]
             head = _json(client, f"https://api.github.com/repos/{repo}/commits?per_page=1")[0][
                 "sha"
             ]
             state = "最新" if head == pins[name]["revision"] else f"有新提交 {head}"
             print(f"{repo}：{state}")
-        for pin in pins["matharena"]:
+        for pin in (*pins["matharena"], pins["jailbreakbench"]):
             head = _json(client, f"{hf}/api/datasets/{pin['repo']}")["sha"]
             state = "最新" if head == pin["revision"] else f"有新版本 {head}"
             print(f"{pin['repo']}：{state}")
@@ -208,6 +247,9 @@ def parser() -> argparse.ArgumentParser:
     p = commands.add_parser("gpqa", help="下载 GPQA，在本机补齐 360 题完整卷")
     p.add_argument("--update-lock", action="store_true", help="维护者用：改抽样后更新哈希锁")
     p.set_defaults(run=cmd_gpqa)
+    p = commands.add_parser("refusal", help="下载可选拒答率题库（XSTest / JailbreakBench）到本机")
+    p.add_argument("--only", action="append", choices=list(refusal.SUITE_LABELS))
+    p.set_defaults(run=cmd_refusal)
     p = commands.add_parser("resources", help="从题源重新生成随仓库发布的题目")
     p.add_argument("--only", action="append", choices=list(SECTIONS))
     p.add_argument("--check", action="store_true", help="只比对，不写文件；不一致时返回 1")

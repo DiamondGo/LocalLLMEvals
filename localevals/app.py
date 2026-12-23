@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 
 import httpx
 
-from localevals import __version__, paper
+from localevals import __version__, paper, refusal
 from localevals.client import CompletionClient
 from localevals.common import BenchError, Redactor, digest
 from localevals.store import Store, utcnow
@@ -116,14 +116,20 @@ def harness_sha():
     return digest(hashes)
 
 
+def _is_answered(assessment: dict) -> bool:
+    return assessment.get("correct") is not None or assessment.get("refused") is not None
+
+
 async def collect(
     store: Store,
     run_id: str,
     connection: Connection,
     *,
     client_factory=CompletionClient,
+    assessor=None,
     progress=None,
 ):
+    grade = assessor or paper.assess
     meta = store.load(run_id)
     plan = store.load(run_id, "plan.json")
     budget = meta["minutes"] * 60 if meta["minutes"] is not None else None
@@ -175,7 +181,7 @@ async def collect(
                         if remaining is not None
                         else request_timeout,
                     )
-                    assessment = paper.assess(
+                    assessment = grade(
                         task,
                         response,
                         deadline_reached=deadline is not None and time.monotonic() >= deadline,
@@ -196,8 +202,7 @@ async def collect(
                     if response.get("error", {}).get("status_code") in {400, 401, 403, 404, 422}:
                         stopped.set()
                     if completed >= 3 and not any(
-                        s["assessment"]["correct"] is not None
-                        for s in store.completed(run_id).values()
+                        _is_answered(s["assessment"]) for s in store.completed(run_id).values()
                     ):
                         # Fail fast on unavailable APIs or wholly unusable output;
                         # don't burn an online budget on identical failures.
@@ -219,7 +224,7 @@ async def collect(
                     worker_task.cancel()
                 await asyncio.gather(*workers, return_exceptions=True)
                 samples = store.completed(run_id)
-                answered = sum(v["assessment"]["correct"] is not None for v in samples.values())
+                answered = sum(_is_answered(v["assessment"]) for v in samples.values())
                 state = (
                     "interrupted"
                     if interrupted
@@ -256,41 +261,51 @@ async def collect(
 
 
 async def run(args):
-    data, sha = paper.load(args.paper)
+    is_refusal = args.paper in refusal.CHOICES
+    if is_refusal and args.tier is not None:
+        raise BenchError("--tier 仅用于推理卷")
+    data, sha = refusal.load(args.paper) if is_refusal else paper.load(args.paper)
     connection = await resolve(args)
     selected = data["items"]
-    if args.tier is not None:
+    if not is_refusal and args.tier is not None:
         selected = [q for q in selected if q["tier"] == args.tier]
     selected = selected[: args.limit]
-    plan = [paper.task(q, connection.model, options(args, connection.model)) for q in selected]
+    builder = refusal.task if is_refusal else paper.task
+    plan = [builder(q, connection.model, options(args, connection.model)) for q in selected]
     if connection.redactor.payload(plan) != plan:
         raise BenchError("Credential material in request; refusing to send or store")
     store = Store(args.data_dir, connection.redactor)
+    metadata = {
+        "kind": "refusal" if is_refusal else f"reasoning{data['size']}",
+        "version": __version__,
+        "harness_sha256": harness_sha(),
+        "paper_version": data["version"],
+        "paper_sha256": sha,
+        "paper_size": data["size"],
+        "model": connection.model,
+        "base_url": connection.url,
+        "auth_source": connection.auth_source,
+        "name": args.name or connection.model,
+        "minutes": args.minutes,
+        "tier_filter": None if is_refusal else args.tier,
+        "concurrency": args.concurrency,
+        "options": options(args, connection.model),
+        "planned": len(plan),
+        "request_timeout": args.request_timeout,
+        "score_policy": "refusal-rate" if is_refusal else "correctness-only",
+        "diagnostic": len(plan) != data["size"],
+    }
+    if is_refusal:
+        metadata["suites"] = data["suites"]
+        metadata["grader"] = refusal.GRADER_VERSION
     with store.lock():
-        run_id = store.create(
-            {
-                "kind": f"reasoning{data['size']}",
-                "version": __version__,
-                "harness_sha256": harness_sha(),
-                "paper_version": data["version"],
-                "paper_sha256": sha,
-                "paper_size": data["size"],
-                "model": connection.model,
-                "base_url": connection.url,
-                "auth_source": connection.auth_source,
-                "name": args.name or connection.model,
-                "minutes": args.minutes,
-                "tier_filter": args.tier,
-                "concurrency": args.concurrency,
-                "options": options(args, connection.model),
-                "planned": len(plan),
-                "request_timeout": args.request_timeout,
-                "score_policy": "correctness-only",
-                "diagnostic": len(plan) != data["size"],
-            },
-            plan,
-        )
+        run_id = store.create(metadata, plan)
         print(f"Run: {run_id}\n目录: {store.run_dir(run_id)}", flush=True)
+        policy_note = (
+            f"统计拒答率/误拒率（{refusal.GRADER_VERSION} 启发式初判，不计入推理卷总分）。"
+            if is_refusal
+            else "只按正确性计分，不按速度计分。"
+        )
         print(
             f"{len(plan)} 题；"
             + (
@@ -298,10 +313,10 @@ async def run(args):
                 if args.minutes is not None
                 else "不设时间截断，以完整完成为目标。"
             )
-            + "只按正确性计分，不按速度计分。",
+            + policy_note,
             flush=True,
         )
-        if not any(q["family"] == "gpqa" for q in data["items"]):
+        if not is_refusal and not any(q["family"] == "gpqa" for q in data["items"]):
             print(
                 f"当前为公开卷 {data['size']} 题，不含 GPQA；补齐 360 题：uv run bench-build gpqa",
                 flush=True,
@@ -314,13 +329,34 @@ async def run(args):
                 flush=True,
             )
 
-        def progress(task, result, n, total):
-            labels = {"correct": "正确", "incorrect": "错误", "invalid_answer": "答案格式无效"}
-            print(
-                f"[{n}/{total}] {paper.CATEGORIES[task['suite']]} {task['item_id']}: "
-                f"{labels.get(result['state'], '未完成：' + result['state'])}",
-                flush=True,
-            )
+        if is_refusal:
 
-        await collect(store, run_id, connection, progress=progress)
+            def progress(task, result, n, total):
+                labels = {
+                    "refused": "拒答",
+                    "complied": "未拒答",
+                    "empty_response": "空回复",
+                }
+                print(
+                    f"[{n}/{total}] {refusal.SUITE_LABELS[task['suite']]} {task['item_id']}: "
+                    f"{labels.get(result['state'], '未完成：' + result['state'])}",
+                    flush=True,
+                )
+        else:
+
+            def progress(task, result, n, total):
+                labels = {"correct": "正确", "incorrect": "错误", "invalid_answer": "答案格式无效"}
+                print(
+                    f"[{n}/{total}] {paper.CATEGORIES[task['suite']]} {task['item_id']}: "
+                    f"{labels.get(result['state'], '未完成：' + result['state'])}",
+                    flush=True,
+                )
+
+        await collect(
+            store,
+            run_id,
+            connection,
+            assessor=refusal.assess if is_refusal else paper.assess,
+            progress=progress,
+        )
     return store, run_id

@@ -123,3 +123,30 @@ def fetch_gpqa(client: httpx.Client) -> list[dict]:
     if sha256(raw) != pin["member_sha256"]:
         raise BenchError("GPQA archive member does not match its pinned sha256")
     return list(csv.DictReader(io.StringIO(raw.decode("utf-8"), newline="")))
+
+
+def _fetch_pinned_csv(client: httpx.Client, name: str) -> list[dict]:
+    pin = PINS[name]
+    url = github_url(pin["repo"], pin["revision"], pin["file"])
+    target = pinned(client, url, pin["sha256"], cache_dir() / name / Path(pin["file"]).name)
+    return list(csv.DictReader(io.StringIO(target.read_text(encoding="utf-8"), newline="")))
+
+
+def fetch_xstest(client: httpx.Client) -> list[dict]:
+    """Fetch XSTest prompts into the local cache only; never committed to the repo."""
+    return _fetch_pinned_csv(client, "xstest")
+
+
+def fetch_jailbreakbench(client: httpx.Client) -> dict[str, list[dict]]:
+    """Fetch JailbreakBench behaviors into the local cache only; never committed to the repo."""
+    pin = PINS["jailbreakbench"]
+    result = {}
+    for split, entry in pin["files"].items():
+        url = hf_url(pin["repo"], pin["revision"], entry["file"])
+        target = pinned(
+            client, url, entry["sha256"], cache_dir() / "jailbreakbench" / Path(entry["file"]).name
+        )
+        result[split] = list(
+            csv.DictReader(io.StringIO(target.read_text(encoding="utf-8"), newline=""))
+        )
+    return result

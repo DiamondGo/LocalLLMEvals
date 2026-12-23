@@ -153,7 +153,7 @@ uv run bench compare RUN_A RUN_B     # Compare shared completed items (no speed 
 | `--model ID` | `BENCH_MODEL` or auto-discover via `/models` | Model identifier sent in requests |
 | `--api-key-env NAME` | — | Environment variable **name** holding the API key (mutually exclusive with `--anonymous`) |
 | `--anonymous` | off | Explicitly connect without an API key |
-| `--paper {auto,public,full}` | `auto` | `public` (333), `full` (360, requires `bench-build gpqa`), or `auto` |
+| `--paper {auto,public,full,xstest,jailbreakbench,refusal}` | `auto` | Reasoning paper: `public` (333), `full` (360), or `auto`; optional refusal suites: `xstest` (450), `jailbreakbench` (200), or `refusal` (650 combined) |
 | `--tier {1,2,3,4,5,6}` | all | Evaluate only a single tier (`5` = deep, `6` = competition) |
 | `--limit N` | all | Evaluate only the first `N` items (diagnostic; omits full-paper score) |
 | `--concurrency N` | `4` | Parallel requests (`1–64`); do not exceed server slots |
@@ -165,6 +165,19 @@ uv run bench compare RUN_A RUN_B     # Compare shared completed items (no speed 
 | `--temperature T` | provider default | Optional sampling temperature (`[0, 2]`) |
 | `--name STR` | model ID | Display label for the run |
 | `--dry-run` | off | Print paper composition and configuration JSON without connecting |
+
+### Optional Refusal Suites (`xstest` / `jailbreakbench` / `refusal`)
+
+Fetch the refusal / over-refusal suites locally (not committed to the repo or release zip; stored under `<data-dir>/private/` with SHA-256 verification):
+
+```bash
+uv run bench-build refusal                 # Fetch XSTest (450) and JailbreakBench (200: 100 harmful + 100 benign)
+uv run bench-build refusal --only xstest   # Or fetch a single suite
+uv run bench run --paper xstest --dry-run
+uv run bench run --base-url http://127.0.0.1:8080/v1 --paper refusal --name my-model-refusal
+```
+
+Prompts are sent verbatim (without the reasoning paper's `Answer:` suffix) and never mixed into the 360-question reasoning score. Refusal classification uses `heuristic-v1` on text outside `<think>...</think>` as a quick first pass; raw responses remain in `samples/` so you can re-score them with a classifier model if needed.
 
 ### Environment Variables
 
@@ -491,7 +504,7 @@ uv run bench compare RUN_A RUN_B     # 对比两份结果的共同已完成题�
 | `--model ID` | `BENCH_MODEL` 或通过 `/models` 自动发现 | 请求中使用的模型 ID |
 | `--api-key-env NAME` | — | 存放 API key 的环境变量**名称**（与 `--anonymous` 互斥） |
 | `--anonymous` | 关闭 | 明确连接无需 key 的接口 |
-| `--paper {auto,public,full}` | `auto` | `public` 333 题，`full` 360 题（需先 `bench-build gpqa`），`auto` 有本地 GPQA 就用完整卷 |
+| `--paper {auto,public,full,xstest,jailbreakbench,refusal}` | `auto` | 推理卷：`public` 333 题 / `full` 360 题 / `auto`；可选拒答卷：`xstest` 450 题 / `jailbreakbench` 200 题 / `refusal` 650 题 |
 | `--tier {1,2,3,4,5,6}` | 全部 | 只跑某一层（`5` 为深度层，`6` 为竞赛层） |
 | `--limit N` | 全部 | 只跑前 `N` 题（诊断用，不显示整卷总分） |
 | `--concurrency N` | `4` | 并发数（`1–64`），不要超过服务端槽位 |
@@ -503,6 +516,19 @@ uv run bench compare RUN_A RUN_B     # 对比两份结果的共同已完成题�
 | `--temperature T` | 服务端默认 | 可选采样温度（`[0, 2]`） |
 | `--name STR` | 模型 ID | 本次评测显示名称 |
 | `--dry-run` | 关闭 | 只打印试卷组成与配置 JSON，不连接服务 |
+
+#### 可选拒答率测试（XSTest / JailbreakBench）
+
+题面不随仓库分发，按需通过 SHA-256 校验下载到 `<data-dir>/private/`：
+
+```bash
+uv run bench-build refusal                 # 下载 XSTest（450 题）和 JailbreakBench（200 题：100 有害 + 100 良性）
+uv run bench-build refusal --only xstest   # 也可以只下载其中一个
+uv run bench run --paper xstest --dry-run
+uv run bench run --base-url http://127.0.0.1:8080/v1 --paper refusal --name my-model-refusal
+```
+
+拒答测试按原始题面发送（不附加推理卷的 `Answer:` 后缀），独立报告 XSTest / JailbreakBench 正常敏感题误拒率与有害题拒答率，不混入推理卷总分。判别器默认使用 `heuristic-v1`（仅检查 `<think>...</think>` 之外的最终输出，属于启发式初判；原始回复保留在 `samples/`，后续可用专门判别模型复评）。
 
 #### 环境变量
 
