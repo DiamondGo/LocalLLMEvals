@@ -19,7 +19,7 @@ from localevals.common import BenchError, data_dir
 
 SECTIONS = {
     "bbh": ("BIG-Bench Hard, 10 examples from each of 20 tasks", "MIT"),
-    "deep": ("Original deep-reasoning questions", "MIT"),
+    "deep": ("Original deep-reasoning questions", "LicenseRef-MITNC-1.0"),
     "matharena": ("AIME 2025/2026 and HMMT Feb 2026, via MathArena", "CC-BY-NC-SA-4.0"),
 }
 LOCK = "gpqa.lock.json"

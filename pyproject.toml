@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "A correctness-only 360-question reasoning paper for local and online LLMs"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT AND CC-BY-NC-SA-4.0"
+license = "LicenseRef-MITNC-1.0 AND MIT AND CC-BY-NC-SA-4.0"
 license-files = ["LICENSE", "DATA_LICENSES.md", "localevals/resources/licenses/*"]
 dependencies = ["httpx>=0.28,<1"]
 

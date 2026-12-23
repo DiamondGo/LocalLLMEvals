@@ -27,7 +27,7 @@
 | 层 | 题数 | 内容 | 来源 | 校验方式 |
 |---:|---:|---|---|---|
 | 1–4 | 200 | 20 类逻辑、数学、语言任务，各 10 题 | BIG-Bench Hard（MIT） | 97 题重算、3 题有争议、100 题仅查格式 |
-| 5 | 40 | 本项目生成或手写的深度推理题 | 本项目（MIT） | 36 题重算、4 题仅查格式 |
+| 5 | 40 | 本项目生成或手写的深度推理题 | 本项目（MITNC-1.0） | 36 题重算、4 题仅查格式 |
 | 6 | 120 | AIME 2025（30）、AIME 2026（30）、HMMT 2026 年 2 月（33）、GPQA Diamond（27：物理 12、化学 12、生物 3） | MathArena（CC BY-NC-SA 4.0）、GPQA（CC BY 4.0，仅本机生成） | 120 题仅查格式（公开卷 93 题） |
 
 **按类别统计：**
@@ -319,12 +319,12 @@ uv run ruff check . && uv run ruff format --check .
 
 ## 许可与数据条款
 
-根目录 [`LICENSE`](LICENSE)（**MIT**）**只覆盖本项目代码和 40 道第 5 层自制题**，其余题目沿用各自来源许可（许可全文见 `localevals/resources/licenses/`，完整说明见 [`DATA_LICENSES.md`](DATA_LICENSES.md)）：
+根目录 [`LICENSE`](LICENSE)（[**MITNC-1.0**](https://github.com/the-shop/mitnc)，`LicenseRef-MITNC-1.0`；基于 MIT 的 source-available 许可，排除 Anthropic, PBC）**只覆盖本项目代码和 40 道第 5 层自制题**，其余题目沿用各自来源许可（许可全文见 `localevals/resources/licenses/`，完整说明见 [`DATA_LICENSES.md`](DATA_LICENSES.md)）：
 
 | 文件 | 题数 | 来源 | 许可 |
 |---|---:|---|---|
 | `bbh.json` | 200 | [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard)（20 个任务各取前 10 题） | MIT |
-| `deep.json` | 40 | 本项目生成或手写 | MIT |
+| `deep.json` | 40 | 本项目生成或手写 | MITNC-1.0 |
 | `matharena.json` | 93 | [AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025)、[AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026)、[HMMT Feb 2026](https://huggingface.co/datasets/MathArena/hmmt_feb_2026)（MathArena 整理） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `gpqa.lock.json` | 0 | [GPQA Diamond](https://github.com/idavidrein/gpqa) 抽样的 27 个编号和哈希（不含题面） | 原题为 CC BY 4.0 |
 

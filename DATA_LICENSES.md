@@ -1,11 +1,11 @@
 # 题目来源与许可
 
-根目录的 `LICENSE`（MIT）只覆盖本项目的代码和 40 道自制题。其他题目按各自来源的许可发布。
+根目录的 `LICENSE`（[MITNC-1.0](https://github.com/the-shop/mitnc)，`LicenseRef-MITNC-1.0`）只覆盖本项目的代码和 40 道自制题。其他题目按各自来源的许可发布。
 
 | 文件 | 题数 | 来源 | 许可 |
 |---|---:|---|---|
 | `bbh.json` | 200 | [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard)，20 个任务各取前 10 题 | MIT |
-| `deep.json` | 40 | 本项目生成或手写 | MIT（同 `LICENSE`） |
+| `deep.json` | 40 | 本项目生成或手写 | MITNC-1.0（同 `LICENSE`） |
 | `matharena.json` | 93 | [AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025)、[AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026)、[HMMT Feb 2026](https://huggingface.co/datasets/MathArena/hmmt_feb_2026)，由 MathArena 整理 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `gpqa.lock.json` | 0 | [GPQA Diamond](https://github.com/idavidrein/gpqa) 抽样的 27 个编号和哈希，不含题面 | 题目本身为 CC BY 4.0 |
 

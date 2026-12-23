@@ -27,7 +27,7 @@ Questions are interleaved round-robin across tiers so partial runs (`--limit`) s
 | Tier | Questions | Content | Source | Verification |
 |---:|---:|---|---|---|
 | 1–4 | 200 | 20 logic, math, and language tasks (10 items each) | BIG-Bench Hard (MIT) | 97 recomputed, 3 disputed, 100 format-only |
-| 5 | 40 | Original generated/hand-written deep reasoning tasks | This repository (MIT) | 36 recomputed, 4 format-only |
+| 5 | 40 | Original generated/hand-written deep reasoning tasks | This repository (MITNC-1.0) | 36 recomputed, 4 format-only |
 | 6 | 120 | AIME 2025 (30), AIME 2026 (30), HMMT Feb 2026 (33), GPQA Diamond (27: 12 Physics, 12 Chemistry, 3 Biology) | MathArena (CC BY-NC-SA 4.0), GPQA (CC BY 4.0, local only) | 120 format-only (93 public) |
 
 **By category:**
@@ -323,12 +323,12 @@ uv run ruff check . && uv run ruff format --check .
 
 ## Licenses & Data Terms
 
-The root [`LICENSE`](LICENSE) (**MIT**) covers **only this project's code and the 40 original Tier 5 questions**. Third-party question files carry their upstream licenses (full texts in `localevals/resources/licenses/`, details in [`DATA_LICENSES.md`](DATA_LICENSES.md)):
+The root [`LICENSE`](LICENSE) ([**MITNC-1.0**](https://github.com/the-shop/mitnc), `LicenseRef-MITNC-1.0` — a source-available MIT-derived license excluding Anthropic, PBC) covers **only this project's code and the 40 original Tier 5 questions**. Third-party question files carry their upstream licenses (full texts in `localevals/resources/licenses/`, details in [`DATA_LICENSES.md`](DATA_LICENSES.md)):
 
 | File | Items | Source | License |
 |---|---:|---|---|
 | `bbh.json` | 200 | [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard) (first 10 examples of 20 tasks) | MIT |
-| `deep.json` | 40 | Generated/hand-written in this repo | MIT |
+| `deep.json` | 40 | Generated/hand-written in this repo | MITNC-1.0 |
 | `matharena.json` | 93 | [AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025), [AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026), [HMMT Feb 2026](https://huggingface.co/datasets/MathArena/hmmt_feb_2026) via MathArena | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `gpqa.lock.json` | 0 | 27 IDs and hashes sampled from [GPQA Diamond](https://github.com/idavidrein/gpqa) (no prompts) | Upstream data is CC BY 4.0 |
 
