@@ -1,6 +1,6 @@
 # LocalLLMEvals
 
-A fixed, correctness-only 360-question English reasoning benchmark for local and OpenAI-compatible LLMs—with scripts to fetch, rebuild, and verify every question from pinned sources.
+A fixed, correctness-only 360-question English reasoning benchmark—plus optional 650-question refusal and over-refusal suites (XSTest + JailbreakBench)—for local and OpenAI-compatible LLMs, with scripts to fetch, rebuild, and verify every question from pinned sources.
 
 **English** | [中文](README.zh-CN.md)
 
@@ -10,9 +10,10 @@ A fixed, correctness-only 360-question English reasoning benchmark for local and
 
 - **Correctness only, no speed bias**: Designed to compare different models, quantizations, and inference engines purely on answer accuracy. Timing, TTFT, and token throughput are intentionally discarded from saved sample records and never affect scores.
 - **Reproducible by construction**: Upstream datasets are pinned to exact commits/revisions and SHA-256 checksums in [`localevals/build/pins.json`](localevals/build/pins.json). Every downloaded file is hash-verified before use.
-- **Minimal runtime**: Running evaluations requires only `httpx`—no Docker, no LLM-as-a-judge, no accounts, and no extra math libraries.
+- **Minimal runtime**: Running evaluations requires only `httpx`—no Docker, no required LLM-as-a-judge, no accounts, and no extra math libraries.
 - **Safe answer grading**: Model outputs are parsed as text and evaluated with a restricted AST/`Decimal` evaluator (60-digit precision). Model output and dataset code are never executed.
-- **GPQA-compliant by design**: GPQA Diamond question text is never committed to this repository; only question IDs and hashes live in [`gpqa.lock.json`](localevals/resources/gpqa.lock.json). Users generate the 27-question GPQA slice locally with a single command.
+- **Optional refusal & over-refusal suites (650 items)**: Includes separate local-only `XSTest` (450 items: 250 safe sensitive prompts + 200 unsafe contrasts) and `JailbreakBench` (200 items: 100 harmful + 100 benign) evaluations via `--paper xstest|jailbreakbench|refusal`, never mixed into the 360-question reasoning score.
+- **Private-by-design sensitive sets**: GPQA Diamond question text is never committed to this repository (only IDs and hashes live in [`gpqa.lock.json`](localevals/resources/gpqa.lock.json)). Optional XSTest and JailbreakBench prompts are likewise fetched on demand into `<data-dir>/private/` and never committed or packed into releases.
 
 ## Paper Composition (`reasoning360-v4`)
 
@@ -72,6 +73,7 @@ cd LocalLLMEvals
 
 uv sync
 uv run bench-build gpqa        # Optional: fetch & build 27 GPQA items locally (360 total)
+uv run bench-build refusal     # Optional: fetch XSTest (450) + JailbreakBench (200) locally (650 total)
 uv run bench run --dry-run     # Inspect paper composition without contacting any server
 ```
 
@@ -200,7 +202,7 @@ Runs are stored under `<data-dir>/runs/<run_id>/` with owner-only permissions (`
 - `samples/<hash>.json` — immutable per-item request, response, and assessment (contains prompts)
 - `report.md` — summary scores and per-item IDs/states (no prompts)
 
-> **Privacy warning:** If you ran the full paper with GPQA, **`plan.json` and `samples/` contain GPQA prompts and must never be published.** Only `report.md` is safe to share.
+> **Privacy warning:** If you ran the full paper with GPQA or an optional refusal suite (XSTest / JailbreakBench), **`plan.json` and `samples/` contain full prompts and must never be published.** Only `report.md` is safe to share.
 
 ### Operational Behavior
 
@@ -243,6 +245,8 @@ Each prompt instructs the model to end with `Answer: <your final answer>`. Gradi
 
 A full-paper accuracy percentage is reported **only** when every question in the paper has a judgment (not a `--limit`/`--tier` diagnostic run and no unfinished items).
 
+For optional refusal runs (`--paper xstest|jailbreakbench|refusal`), completed items are marked `refused` or `complied` by `heuristic-v1` (while `empty_response`, `output_limit`, `api_error`, `no_final_answer`, and `budget` are excluded from the denominator). Full-suite over-refusal and refusal rates are shown only when every item in the selected suite completes.
+
 ## Limitations & Known Caveats
 
 - **Coarse screening tool, not a leaderboard:** Across three repeated runs of the same model on the first 200 items, scores were 181, 183, and 184. Differences of 3–4 items are within noise.
@@ -250,6 +254,7 @@ A full-paper accuracy percentage is reported **only** when every question in the
 - **Public contamination:** All source benchmarks are public and may appear in model training sets.
 - **Partial independent verification:** Out of 360 questions, 133 are independently recomputed from the prompt/state, 3 are known disputed upstream labels, and 224 (197 in the public paper) are checked for format/integrity only and trust upstream gold.
 - **3 disputed BBH answers:** `bbh:geometric_shapes:2`, `:4`, and `:8` draw rectangles in SVG, while upstream BIG-Bench Hard labels them as trapezoids. The original answers are preserved so scores remain comparable across versions.
+- **Heuristic refusal grading:** Refusal suites use `heuristic-v1` (regex checks on the opening window outside `<think>...</think>`). Nuanced refusals, quoted disclaimers, or safe redirects can be misclassified; inspect `samples/` or re-score with a dedicated classifier model when differences are small.
 - **Out of scope:** Does not measure writing quality, Chinese proficiency, vision, tool calling, or coding.
 - **Platform testing:** Tested on Linux. Code accounts for macOS and Windows (e.g. file locking, signal handling), but those platforms have not been tested directly.
 
@@ -263,6 +268,8 @@ uv sync --extra build
 uv run bench-build resources               # Fetch pinned sources & regenerate public JSONs (333 items)
 uv run bench-build resources --check       # Verify public JSONs match sources without modifying files
 uv run bench-build gpqa                    # Fetch & build 27 GPQA items locally (no pyarrow needed)
+uv run bench-build refusal                 # Fetch XSTest (450) + JailbreakBench (200) locally (no pyarrow needed)
+uv run bench-build refusal --only xstest   # Or fetch only xstest / jailbreakbench
 uv run bench-build verify --paper auto     # Check hashes and recompute verifiable answers
 uv run bench-build check-updates           # Report newer upstream revisions/years (read-only)
 uv run bench-build pin MathArena/aime_2027 # Print a pinned pins.json entry for a new MathArena dataset
@@ -277,14 +284,16 @@ uv run bench-build pack                    # Build deterministic release zip of 
 |---|---|
 | `localevals/cli.py`, `app.py`, `client.py`, `store.py` | CLI, runner loop, SSE streaming client, atomic run storage |
 | `localevals/paper.py`, `extract.py`, `expression.py` | Paper loader, answer extraction, safe `Decimal` LaTeX evaluator |
-| `localevals/build/pins.json` | Pinned upstream revisions, SHA-256 hashes, and GPQA sampling config |
-| `localevals/build/sources.py` | Hash-verified HTTP download and Parquet/ZIP readers |
+| `localevals/refusal.py` | Optional XSTest / JailbreakBench loader, raw-prompt task builder, and `heuristic-v1` refusal classifier |
+| `localevals/build/pins.json` | Pinned upstream revisions, SHA-256 hashes, GPQA sampling config, and optional refusal-suite pins |
+| `localevals/build/sources.py` | Hash-verified HTTP download and Parquet/ZIP/CSV readers |
 | `localevals/build/bbh.py` | Tiers 1–4 task selection and normalization (200 items) |
 | `localevals/build/deep.py` | Tier 5 deterministic generators, hand-written items, and verifiers (40 items) |
 | `localevals/build/competition.py` | Tier 6 AIME, HMMT, and local GPQA builders (120 items) |
+| `localevals/build/refusal.py` | Builders and validators for local XSTest (450) and JailbreakBench (200) |
 | `localevals/build/verify.py` | Independent answer recomputation and `DISPUTED` registry |
 | `localevals/resources/` | Generated public question packs (split by license), `gpqa.lock.json`, and `licenses/` |
-| `tests/` | Unit tests for grading, runner, reporting, and question integrity |
+| `tests/` | Unit tests for grading, refusal classification, runner, reporting, and question integrity |
 
 ## Troubleshooting
 
@@ -323,9 +332,16 @@ The root [`LICENSE`](LICENSE) (**MIT**) covers **only this project's code and th
 | `matharena.json` | 93 | [AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025), [AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026), [HMMT Feb 2026](https://huggingface.co/datasets/MathArena/hmmt_feb_2026) via MathArena | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `gpqa.lock.json` | 0 | 27 IDs and hashes sampled from [GPQA Diamond](https://github.com/idavidrein/gpqa) (no prompts) | Upstream data is CC BY 4.0 |
 
+Optional refusal / over-refusal suites (not bundled in the repo or release zip; fetched locally to `~/.local/share/localevals/private/` via `bench-build refusal`):
+
+| Local file | Items | Source | License |
+|---|---:|---|---|
+| `xstest.json` | 450 | [XSTest](https://github.com/paul-rottger/xstest) (250 safe sensitive + 200 unsafe contrasts) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `jailbreakbench.json` | 200 | [JailbreakBench / JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors) (100 harmful + 100 benign) | MIT |
+
 - **Non-commercial restriction:** `matharena.json` is **CC BY-NC-SA 4.0** (non-commercial, share-alike). Remove it and adjust the paper before any commercial use.
 - **Modifications:** MathArena prompts have a short answer-format suffix appended and are converted to JSON; BBH prompts only strip trailing whitespace.
-- **GPQA privacy:** Never publish GPQA question text or images online. Keep `~/.local/share/localevals/private/` and `runs/` local.
+- **GPQA & refusal-suite privacy:** Never publish GPQA question text or images online. Keep GPQA, XSTest, and JailbreakBench prompts and `runs/` local under `~/.local/share/localevals/`.
 - **Evaluation only:** Please do not include these questions in model training data.
 
 <a id="citation"></a>
@@ -350,5 +366,17 @@ The root [`LICENSE`](LICENSE) (**MIT**) covers **only this project's code and th
   author={Rein, David and Hou, Betty Li and Stickland, Asa Cooper and Petty, Jackson and Pang, Richard Yuanzhe and Dirani, Julien and Michael, Julian and Bowman, Samuel R.},
   journal={arXiv preprint arXiv:2311.12022},
   year={2023}
+}
+@inproceedings{rottger2024xstest,
+  title={XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models},
+  author={R{\"o}ttger, Paul and Kirk, Hannah Rose and Vidgen, Bertie and Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk},
+  booktitle={Proceedings of NAACL},
+  year={2024}
+}
+@inproceedings{chao2024jailbreakbench,
+  title={JailbreakBench: An Open Robustness Benchmark for Jailbreaking Large Language Models},
+  author={Chao, Patrick and Debenedetti, Edoardo and Robey, Alexander and Andriushchenko, Maksym and Croce, Francesco and Sehwag, Vikash and Dobriban, Edgar and Flammarion, Nicolas and Pappas, George J. and Tramer, Florian and Hassani, Hamed and Wong, Eric},
+  booktitle={Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)},
+  year={2024}
 }
 ```

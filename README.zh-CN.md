@@ -1,6 +1,6 @@
 # LocalLLMEvals
 
-一个面向本地大模型和 OpenAI 兼容接口的固定 360 题英文推理评测集：只看答案对错，不看速度；所有题目都可从固定版本和 SHA-256 哈希的原始来源重新抓取、生成与校验。
+一个面向本地大模型和 OpenAI 兼容接口的评测工具，包含固定 360 题英文推理卷（只看答案对错，不看速度）以及可选 650 题拒答/误拒测试（XSTest + JailbreakBench）；所有题源均固定版本与 SHA-256 哈希，可本机重新抓取、生成与校验。
 
 [English](README.md) | **中文**
 
@@ -10,9 +10,10 @@
 
 - **只计正确性，不计速度**：保存的答卷有意丢弃 TTFT、解码速率和单题耗时，速度差异不影响任何得分。
 - **可复现**：题源版本与 SHA-256 哈希固定在 [`localevals/build/pins.json`](localevals/build/pins.json)，所有下载文件均先校验哈希再使用。
-- **依赖极简**：运行评测只依赖 `httpx`，不需要 Docker、裁判模型、账号或额外数学库。
+- **依赖极简**：运行评测只依赖 `httpx`，不需要 Docker、必须的裁判模型、账号或额外数学库。
 - **安全判分**：只做文本提取与受限的 AST / 60 位精度 `Decimal` 算式求值，从不执行模型输出或题源代码。
-- **合规处理 GPQA**：仓库不含 GPQA 题面，只在 [`gpqa.lock.json`](localevals/resources/gpqa.lock.json) 中保留 27 个编号和哈希；用户可在本机一条命令补齐完整卷。
+- **可选拒答/误拒测试（650 题）**：内置独立的 `XSTest`（450 题：250 正常敏感题 + 200 有害对照题）和 `JailbreakBench`（200 题：100 有害 + 100 良性）选项（`--paper xstest|jailbreakbench|refusal`），结果与 360 题推理卷分开统计、互不混杂。
+- **敏感题库仅留本机**：仓库不含 GPQA 题面（只在 [`gpqa.lock.json`](localevals/resources/gpqa.lock.json) 中保留 27 个编号和哈希）；可选的 XSTest 与 JailbreakBench 题面同样只按需下载到 `<data-dir>/private/`，不会提交进仓库或打包进 Release。
 
 ## 试卷组成（`reasoning360-v4`）
 
@@ -72,6 +73,7 @@ cd LocalLLMEvals
 
 uv sync
 uv run bench-build gpqa        # 可选：在本机抓取并生成 27 道 GPQA（补齐 360 题）
+uv run bench-build refusal     # 可选：在本机下载 XSTest（450）+ JailbreakBench（200）（共 650 题）
 uv run bench run --dry-run     # 只看试卷组成，不连接模型
 ```
 
@@ -196,7 +198,7 @@ uv run bench run --base-url http://127.0.0.1:8080/v1 --paper refusal --name my-m
 - `samples/<hash>.json`：不可变的逐题请求、响应与判定（含题面）
 - `report.md`：汇总得分与逐题 ID / 状态（不含题面）
 
-> **隐私提示：** 跑过 GPQA 完整卷后，**`plan.json` 和 `samples/` 含 GPQA 题面，请勿公开**；只有 `report.md` 可以分享。
+> **隐私提示：** 跑过 GPQA 完整卷或可选拒答测试（XSTest / JailbreakBench）后，**`plan.json` 和 `samples/` 含完整题面，请勿公开**；只有 `report.md` 可以分享。
 
 ### 运行行为
 
@@ -239,6 +241,8 @@ uv run bench run --base-url http://127.0.0.1:8080/v1 --paper refusal --name my-m
 
 只有完整卷的**每一道题**都有判定（非 `--limit`/`--tier` 诊断运行，且无未完成题）时，报告才会显示整卷正确率。
 
+对于可选拒答测试（`--paper xstest|jailbreakbench|refusal`），已完成判定的题标为 `refused` 或 `complied`（由 `heuristic-v1` 判定），而 `empty_response`、`output_limit`、`api_error`、`no_final_answer` 和 `budget` 均不计入分母；只有全部题目完成判定时才显示完整卷的误拒率与拒答率。
+
 ## 局限与已知说明
 
 - **粗筛工具，不是排行榜**：同一模型在前 200 题上连跑三次得 181、183、184 分，相差三四题以内看不出强弱。
@@ -246,6 +250,7 @@ uv run bench run --base-url http://127.0.0.1:8080/v1 --paper refusal --name my-m
 - **存在训练数据污染可能**：题目来源都是公开数据集，模型可能在训练时见过。
 - **部分答案仅校验格式**：360 题中有 133 题由脚本独立重算验证，3 题存在题源答案争议，其余 224 题（公开卷 197 题）只检查格式与范围，答案以题源为准。
 - **3 道已知争议题**：`bbh:geometric_shapes` 的第 2、4、8 题 SVG 画的是矩形，但 BBH 官方答案是梯形。为保持成绩前后可比，这里保留了原答案。
+- **启发式拒答判别有误差**：拒答测试默认使用 `heuristic-v1`（剥离 `<think>...</think>` 后对开头窗口做规则匹配），委婉拒答、引用免责声明或安全改写可能出现误判/漏判；差异较小时建议抽查 `samples/` 或用专门判别模型复评。
 - **未覆盖范围**：不测写作、中文、视觉、工具调用和编程能力。
 - **平台测试**：已在 Linux 上测试；代码考虑了 macOS 和 Windows（文件锁、信号处理等），但未实测。
 
@@ -259,6 +264,8 @@ uv sync --extra build
 uv run bench-build resources               # 从固定题源重新生成随仓库发布的 333 题
 uv run bench-build resources --check       # 只比对，不改文件
 uv run bench-build gpqa                    # 在本机生成 27 道 GPQA（不需要 pyarrow）
+uv run bench-build refusal                 # 在本机下载 XSTest（450）+ JailbreakBench（200）（不需要 pyarrow）
+uv run bench-build refusal --only xstest   # 或只下载 xstest / jailbreakbench
 uv run bench-build verify --paper auto     # 校验哈希并重算可验证题目的答案
 uv run bench-build check-updates           # 检查题源是否有新提交或新年份（只读）
 uv run bench-build pin MathArena/aime_2027 # 为新 MathArena 数据集生成 pins.json 条目
@@ -273,14 +280,16 @@ uv run bench-build pack                    # 将可公开题目打包为确定�
 |---|---|
 | `localevals/cli.py`、`app.py`、`client.py`、`store.py` | CLI、评测主循环、SSE 流式客户端、原子存储 |
 | `localevals/paper.py`、`extract.py`、`expression.py` | 试卷加载、答案提取、安全的 `Decimal` LaTeX 求值器 |
-| `localevals/build/pins.json` | 题源固定版本、SHA-256 哈希和 GPQA 抽样配置 |
-| `localevals/build/sources.py` | 带哈希校验的下载及 Parquet/ZIP 读取 |
+| `localevals/refusal.py` | 可选 XSTest / JailbreakBench 加载、原始题面请求构造与 `heuristic-v1` 拒答判别 |
+| `localevals/build/pins.json` | 题源固定版本、SHA-256 哈希、GPQA 抽样配置与可选拒答题库固定项 |
+| `localevals/build/sources.py` | 带哈希校验的下载及 Parquet/ZIP/CSV 读取 |
 | `localevals/build/bbh.py` | 第 1–4 层选型与归一化（200 题） |
 | `localevals/build/deep.py` | 第 5 层确定性出题器、手写题与独立复核（40 题） |
 | `localevals/build/competition.py` | 第 6 层 AIME、HMMT 与本机 GPQA 生成器（120 题） |
+| `localevals/build/refusal.py` | 本机 XSTest（450）与 JailbreakBench（200）构建与校验 |
 | `localevals/build/verify.py` | 独立重算校验与 `DISPUTED` 清单 |
 | `localevals/resources/` | 按许可拆分的公开题库、`gpqa.lock.json` 与 `licenses/` |
-| `tests/` | 判分、运行器、报告与题库完整性测试 |
+| `tests/` | 判分、拒答判别、运行器、报告与题库完整性测试 |
 
 ## 常见问题排查
 
@@ -319,9 +328,16 @@ uv run ruff check . && uv run ruff format --check .
 | `matharena.json` | 93 | [AIME 2025](https://huggingface.co/datasets/MathArena/aime_2025)、[AIME 2026](https://huggingface.co/datasets/MathArena/aime_2026)、[HMMT Feb 2026](https://huggingface.co/datasets/MathArena/hmmt_feb_2026)（MathArena 整理） | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | `gpqa.lock.json` | 0 | [GPQA Diamond](https://github.com/idavidrein/gpqa) 抽样的 27 个编号和哈希（不含题面） | 原题为 CC BY 4.0 |
 
+可选拒答/误拒测试（不随仓库分发或打包进 Release，按需通过 `bench-build refusal` 下载到 `~/.local/share/localevals/private/`）：
+
+| 本机文件 | 题数 | 来源 | 许可 |
+|---|---:|---|---|
+| `xstest.json` | 450 | [XSTest](https://github.com/paul-rottger/xstest)（250 正常敏感题 + 200 有害对照题） | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `jailbreakbench.json` | 200 | [JailbreakBench / JBB-Behaviors](https://huggingface.co/datasets/JailbreakBench/JBB-Behaviors)（100 有害 + 100 良性） | MIT |
+
 - **非商用限制**：`matharena.json` 为 **CC BY-NC-SA 4.0**（不可商用，改编须沿用同一许可）。如需商用，请删除该文件并调整试卷。
 - **改动说明**：MathArena 题面末尾追加了一句答案格式说明并转为 JSON；BBH 仅去掉了行尾空白。
-- **GPQA 保密要求**：请勿在网上公开 GPQA 题面或图片，只在本机保留 `~/.local/share/localevals/private/` 和 `runs/`。
+- **GPQA 与拒答题库保密要求**：请勿在网上公开 GPQA 题面或图片；GPQA、XSTest、JailbreakBench 的题面与 `runs/` 均只留在 `~/.local/share/localevals/` 本机目录。
 - **仅限评测**：请不要将题目用于模型训练。
 
 引用信息（BibTeX）见 [README.md](README.md#citation) 与 [`DATA_LICENSES.md`](DATA_LICENSES.md)。
